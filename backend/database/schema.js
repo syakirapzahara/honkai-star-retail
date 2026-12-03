@@ -104,6 +104,23 @@ async function initSchema() {
     console.log('[schema] default admin created:', config.admin.email);
   }
 
+  // Seed the demo user account once (shown on the login screen for reviewers).
+  const demoEmail = process.env.DEMO_USER_EMAIL || 'user@honkai.com';
+  const demoPassword = process.env.DEMO_USER_PASSWORD || 'user123';
+  const [demoRows] = await root.query(
+    'SELECT id FROM users WHERE email = ? LIMIT 1',
+    [demoEmail]
+  );
+  if (demoRows.length === 0) {
+    const hash = await bcrypt.hash(demoPassword, config.bcryptRounds);
+    await root.query(
+      `INSERT INTO users (name, email, password, phone, role, auth_type)
+       VALUES (?, ?, ?, ?, 'user', 'local')`,
+      ['Trailblazer', demoEmail, hash, '']
+    );
+    console.log('[schema] demo user created:', demoEmail);
+  }
+
   await root.end();
   console.log('[schema] ready');
 }

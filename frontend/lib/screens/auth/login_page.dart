@@ -741,6 +741,66 @@ class _LoginPageState extends State<LoginPage>
 
           SizedBox(height: responsive(context, 28)),
 
+          // ─── DEMO ACCOUNTS ───────────────────────────────────────────────
+          // Visible on screen so anyone browsing the demo can log in quickly.
+          // Tap a chip to auto-fill the credentials.
+          Container(
+            margin: const EdgeInsets.only(bottom: 20),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(16),
+              color: isDark
+                  ? const Color(0xFF0A1A3A).withValues(alpha: 0.80)
+                  : Colors.white.withValues(alpha: 0.72),
+              border: Border.all(
+                color: isDark
+                    ? AppTheme.hsrCyan.withValues(alpha: 0.22)
+                    : AppColors.lBlue.withValues(alpha: 0.28),
+                width: 1.1,
+              ),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Icon(
+                      LucideIcons.info,
+                      size: 13,
+                      color: isDark ? AppTheme.hsrCyan : AppColors.lBlue,
+                    ),
+                    const SizedBox(width: 7),
+                    Text(
+                      'DEMO ACCOUNTS — tap to fill',
+                      style: GoogleFonts.orbitron(
+                        color: isDark ? AppTheme.hsrCyan : AppColors.lBlue,
+                        fontSize: 8.5,
+                        fontWeight: FontWeight.w900,
+                        letterSpacing: 1.6,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 10),
+                _demoChip(
+                  isDark: isDark,
+                  role: 'USER',
+                  email: 'user@honkai.com',
+                  password: 'user123',
+                  color: AppTheme.hsrCyan,
+                ),
+                const SizedBox(height: 8),
+                _demoChip(
+                  isDark: isDark,
+                  role: 'ADMIN',
+                  email: 'admin@honkai.com',
+                  password: 'admin123',
+                  color: AppTheme.hsrPurple,
+                ),
+              ],
+            ),
+          ),
+
           // TRAILBLAZER ID FIELD - REDUCED HEIGHT
           _buildFloatingField(
             isDark: isDark,
@@ -1151,6 +1211,70 @@ class _LoginPageState extends State<LoginPage>
           ),
         ),
       ],
+    );
+  }
+
+  // Tap a demo chip to auto-fill email + password and kick off login.
+  Widget _demoChip({
+    required bool isDark,
+    required String role,
+    required String email,
+    required String password,
+    required Color color,
+  }) {
+    return GestureDetector(
+      onTap: () {
+        _emailController.text = email;
+        _passController.text = password;
+      },
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(10),
+          color: color.withValues(alpha: isDark ? 0.12 : 0.10),
+          border: Border.all(
+            color: color.withValues(alpha: isDark ? 0.30 : 0.26),
+          ),
+        ),
+        child: Row(
+          children: [
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(6),
+                color: color.withValues(alpha: 0.22),
+              ),
+              child: Text(
+                role,
+                style: GoogleFonts.orbitron(
+                  color: color,
+                  fontSize: 7.5,
+                  fontWeight: FontWeight.w900,
+                  letterSpacing: 1.2,
+                ),
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                '$email  ·  $password',
+                style: GoogleFonts.exo2(
+                  color: isDark
+                      ? Colors.white.withValues(alpha: 0.65)
+                      : AppColors.lTextSub,
+                  fontSize: 11,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+            Icon(
+              LucideIcons.arrowRight,
+              size: 13,
+              color: color.withValues(alpha: 0.6),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

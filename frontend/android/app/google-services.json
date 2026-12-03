@@ -1,0 +1,33 @@
+{
+  "project_info": {
+    "project_number": "Sesi10",
+    "project_id": "sesi10-496909"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:767643287155:android:manual_placeholder_string",
+        "android_client_info": {
+          "package_name": "com.honkai_star_retail"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "48148865519-ni60suq8c5qnqpdvulouda9q4dieke3g.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.honkai_star_retail",
+            "certificate_hash": "B4:F8:2E:36:C3:C1:49:2C:43:35:E5:70:9B:AC:25:12:F6:42:E4:96"
+          }
+        },
+        {
+          "client_id": "48148865519-gat83j38rgpvhmstnjogvdj8mrjse4r5.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [],
+      "services": {}
+    }
+  ],
+  "configuration_version": "1"
+}

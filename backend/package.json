@@ -1,0 +1,24 @@
+{
+  "name": "honkai-star-retail-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "JSON API for the Honkai Star Retail app (layered: routes -> controllers -> services -> repositories -> db).",
+  "main": "bin/www",
+  "scripts": {
+    "start": "node ./bin/www",
+    "dev": "nodemon ./bin/www",
+    "seed": "node ./database/seed.js"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^17.4.2",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.3",
+    "morgan": "^1.10.0",
+    "mysql2": "^3.22.4"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}

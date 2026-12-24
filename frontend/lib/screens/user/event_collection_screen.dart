@@ -1,4 +1,4 @@
-﻿// ignore_for_file: deprecated_member_use
+// ignore_for_file: deprecated_member_use
 
 import 'dart:ui';
 
@@ -15,8 +15,6 @@ import '../../core/app_fonts.dart';
 import '../../models/item_model.dart';
 import '../../models/settings_model.dart';
 
-// ignore: unused_import
-import '../../providers/inventory_provider.dart';
 import '../../providers/settings_provider.dart';
 
 import '../../api/api.dart';
@@ -40,7 +38,7 @@ class EventCollectionScreen extends StatelessWidget {
   });
 
   // Event items now come from the backend (GET /products?event=<tag>),
-  // the same source as the main shop â€” not bundled local Dart lists.
+  // the same source as the main shop — not bundled local Dart lists.
   Future<List<Item>> _loadEventItems() => Api.fetchEventItems(eventTag);
 
   @override
@@ -247,20 +245,6 @@ class EventCollectionScreen extends StatelessWidget {
           ),
         ),
 
-        // STAR PARTICLES DARK MODE
-        if (isDark)
-          Positioned.fill(
-            child: IgnorePointer(
-              child: Opacity(
-                opacity: 0.10,
-                // child: Image.asset(
-                //   'assets/images/stars_bg.png',
-                //   fit: BoxFit.cover,
-                // ),
-              ),
-            ),
-          ),
-
         // DARK MODE GLOWS
         if (isDark) ...[
           Positioned(
@@ -300,18 +284,6 @@ class EventCollectionScreen extends StatelessWidget {
             ),
           ),
         ],
-
-        // LIGHT MODE GRID TEXTURE
-        if (!isDark)
-          Positioned.fill(
-            child: Opacity(
-              opacity: 0.06,
-              // child: Image.asset(
-              //   'assets/images/grid_overlay.png',
-              //   fit: BoxFit.cover,
-              // ),
-            ),
-          ),
       ],
     );
   }

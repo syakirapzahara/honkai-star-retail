@@ -10,7 +10,7 @@ const config = require('../config/env');
 const { initSchema } = require('../database/schema');
 const { seedProducts } = require('../database/seed');
 
-const port = normalizePort(process.env.PORT || config.port);
+const port = normalizePort(config.port);
 app.set('port', port);
 
 const server = http.createServer(app);

@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:lucide_icons/lucide_icons.dart';
-import '../../core/app_colors.dart';
-// ignore: unused_import
-import '../../core/app_theme.dart';
+import '../core/app_colors.dart';
 import '../models/item_model.dart';
 
 class DeleteModal extends StatelessWidget {

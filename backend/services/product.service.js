@@ -3,11 +3,24 @@
 const productRepo = require('../repositories/product.repository');
 const ApiError = require('../utils/ApiError');
 
+function parseId(raw) {
+  const id = Number(raw);
+  if (!Number.isInteger(id) || id <= 0) {
+    throw ApiError.badRequest('Invalid product id');
+  }
+  return id;
+}
+
 function validate(p) {
-  if (!p.name || !p.name.trim()) throw ApiError.badRequest('Name is required');
-  if (!p.category) throw ApiError.badRequest('Category is required');
-  if (p.price == null || p.price < 0) throw ApiError.badRequest('Price must be >= 0');
-  if (p.stock == null || p.stock < 0) throw ApiError.badRequest('Stock must be >= 0');
+  if (!p || typeof p !== 'object') throw ApiError.badRequest('Invalid product payload');
+  if (!p.name || !String(p.name).trim()) throw ApiError.badRequest('Name is required');
+  if (!p.category || !String(p.category).trim()) throw ApiError.badRequest('Category is required');
+  if (p.price == null || !Number.isFinite(Number(p.price)) || Number(p.price) < 0) {
+    throw ApiError.badRequest('Price must be >= 0');
+  }
+  if (p.stock == null || !Number.isInteger(Number(p.stock)) || Number(p.stock) < 0) {
+    throw ApiError.badRequest('Stock must be >= 0');
+  }
 }
 
 async function list({ event } = {}) {
@@ -20,7 +33,7 @@ async function listAll() {
 }
 
 async function getById(id) {
-  const product = await productRepo.findById(id);
+  const product = await productRepo.findById(parseId(id));
   if (!product) throw ApiError.notFound('Product not found');
   return product;
 }
@@ -31,14 +44,15 @@ async function create(data) {
 }
 
 async function update(id, data) {
+  const productId = parseId(id);
   validate(data);
-  const ok = await productRepo.update(id, data);
+  const ok = await productRepo.update(productId, data);
   if (!ok) throw ApiError.notFound('Product not found');
-  return productRepo.findById(id);
+  return productRepo.findById(productId);
 }
 
 async function remove(id) {
-  const ok = await productRepo.remove(id);
+  const ok = await productRepo.remove(parseId(id));
   if (!ok) throw ApiError.notFound('Product not found');
 }
 

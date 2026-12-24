@@ -40,9 +40,17 @@ async function create(p) {
        (name, type, label, description, stock, price, emoji, image_path, rarity, category, event_tag)
      VALUES (:name, :type, :label, :description, :stock, :price, :emoji, :imagePath, :rarity, :category, :eventTag)`,
     {
-      name: p.name, type: p.type, label: p.label || '', description: p.description,
-      stock: p.stock, price: p.price, emoji: p.emoji || '', imagePath: p.imagePath || null,
-      rarity: p.rarity || '3-star', category: p.category, eventTag: p.eventTag || null,
+      name: p.name.trim(),
+      type: p.type || 'resource',
+      label: p.label || '',
+      description: p.description || '',
+      stock: Number(p.stock),
+      price: Number(p.price),
+      emoji: p.emoji || '',
+      imagePath: p.imagePath || null,
+      rarity: p.rarity || '3-star',
+      category: p.category,
+      eventTag: p.eventTag || null,
     }
   );
   return findById(res.insertId);
@@ -56,9 +64,18 @@ async function update(id, p) {
        rarity = :rarity, category = :category, event_tag = :eventTag
      WHERE id = :id`,
     {
-      id, name: p.name, type: p.type, label: p.label || '', description: p.description,
-      stock: p.stock, price: p.price, emoji: p.emoji || '', imagePath: p.imagePath || null,
-      rarity: p.rarity || '3-star', category: p.category, eventTag: p.eventTag || null,
+      id,
+      name: p.name.trim(),
+      type: p.type || 'resource',
+      label: p.label || '',
+      description: p.description || '',
+      stock: Number(p.stock),
+      price: Number(p.price),
+      emoji: p.emoji || '',
+      imagePath: p.imagePath || null,
+      rarity: p.rarity || '3-star',
+      category: p.category,
+      eventTag: p.eventTag || null,
     }
   );
   return res.affectedRows > 0;

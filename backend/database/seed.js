@@ -6,7 +6,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { db } = require('./pool');
+const { pool } = require('./pool');
 const { initSchema } = require('./schema');
 
 async function seedProducts() {
@@ -36,7 +36,6 @@ async function seedProducts() {
   ]);
 
   // mysql2 needs the raw (non-promise) query for bulk VALUES ? syntax.
-  const { pool } = require('./pool');
   await new Promise((resolve, reject) => {
     pool.query(sql, [rows], (err) => (err ? reject(err) : resolve()));
   });

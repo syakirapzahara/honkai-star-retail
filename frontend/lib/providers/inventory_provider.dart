@@ -39,19 +39,19 @@ class InventoryProvider extends ChangeNotifier {
 
   Future<bool> addItem(Item item) async {
     final ok = await _repository.addItem(item);
-    if (ok) await loadMainItems();
+    if (ok) await loadItems();
     return ok;
   }
 
   Future<bool> updateItem(Item updatedItem) async {
     final ok = await _repository.updateItem(updatedItem);
-    if (ok) await loadMainItems();
+    if (ok) await loadItems();
     return ok;
   }
 
   Future<bool> deleteItem(int id) async {
     final ok = await _repository.deleteItem(id);
-    if (ok) await loadMainItems();
+    if (ok) await loadItems();
     return ok;
   }
 

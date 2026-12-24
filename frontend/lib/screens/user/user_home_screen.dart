@@ -1,4 +1,4 @@
-﻿import 'dart:ui';
+import 'dart:ui';
 
 import 'package:animate_do/animate_do.dart';
 import 'package:carousel_slider/carousel_slider.dart';
@@ -38,6 +38,12 @@ class _UserHomeScreenState extends State<UserHomeScreen> {
   String _activeCategory = 'ALL';
 
   final TextEditingController _searchController = TextEditingController();
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -300,7 +306,7 @@ class _UserHomeScreenState extends State<UserHomeScreen> {
       {
         'image': 'assets/images/banner_firefly.jpg',
         'title': 'FIREFLY WARP EVENT',
-        'subtitle': 'Limited anti-entropy combat relics are now synchronized â†’',
+        'subtitle': 'Limited anti-entropy combat relics are now synchronized →',
         'category': 'LIGHT CONE',
         'eventTag': 'firefly',
         'eventTitle': 'COMBUSTION OVERDRIVE',
@@ -310,7 +316,7 @@ class _UserHomeScreenState extends State<UserHomeScreen> {
       {
         'image': 'assets/images/banner_kafka.jpg',
         'title': 'KAFKA COLLECTION',
-        'subtitle': 'Forbidden Stellaron resonance archives unlocked â†’',
+        'subtitle': 'Forbidden Stellaron resonance archives unlocked →',
         'category': 'LIGHT CONE',
         'eventTag': 'kafka',
         'eventTitle': 'NIHILITY SIGNAL CASCADE',
@@ -320,7 +326,7 @@ class _UserHomeScreenState extends State<UserHomeScreen> {
       {
         'image': 'assets/images/banner_jingliu.jpg',
         'title': 'JINGLIU FROSTBOUND',
-        'subtitle': 'Cryogenic sword resonance relics detected â†’',
+        'subtitle': 'Cryogenic sword resonance relics detected →',
         'category': 'LIGHT CONE',
         'eventTag': 'jingliu',
         'eventTitle': 'FROSTMOON RESONANCE',
@@ -330,7 +336,7 @@ class _UserHomeScreenState extends State<UserHomeScreen> {
       {
         'image': 'assets/images/banner_aventurine.jpg',
         'title': 'AVENTURINE HIGH ROLLER',
-        'subtitle': 'Strategic IPC vault assets now entering circulation â†’',
+        'subtitle': 'Strategic IPC vault assets now entering circulation →',
         'category': 'RESOURCE',
         'eventTag': 'aventurine',
         'eventTitle': 'STRATEGIC FORTUNE VAULT',

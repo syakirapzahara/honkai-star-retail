@@ -1,9 +1,5 @@
 import 'dart:ui';
 
-// ignore: unused_import
-import 'package:google_sign_in/google_sign_in.dart';
-// ignore: unused_import
-import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:lucide_icons/lucide_icons.dart';
@@ -79,7 +75,7 @@ class _LoginPageState extends State<LoginPage>
     final auth = context.read<AuthProvider>();
 
     final error = await auth.login(
-      _emailController.text,
+      _emailController.text.trim(),
       _passController.text,
     );
 
@@ -541,7 +537,7 @@ class _LoginPageState extends State<LoginPage>
                             height: 48 * r,
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(18 * r),
-                              gradient: LinearGradient(
+                              gradient: const LinearGradient(
                                 colors: [
                                   AppTheme.hsrCyan,
                                   AppTheme.hsrPurple,
@@ -601,6 +597,8 @@ class _LoginPageState extends State<LoginPage>
             );
           },
         );
+
+        controller.dispose();
 
         if (result == true && mounted) {
           Navigator.pushReplacement(
@@ -1040,13 +1038,13 @@ class _LoginPageState extends State<LoginPage>
             width: 1.5,
           ),
         ),
-        errorBorder: UnderlineInputBorder(
+        errorBorder: const UnderlineInputBorder(
           borderSide: BorderSide(
             color: AppTheme.hsrDanger,
             width: 1,
           ),
         ),
-        focusedErrorBorder: UnderlineInputBorder(
+        focusedErrorBorder: const UnderlineInputBorder(
           borderSide: BorderSide(
             color: AppTheme.hsrDanger,
             width: 1.5,

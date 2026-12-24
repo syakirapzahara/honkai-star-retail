@@ -17,10 +17,7 @@ const out = path.resolve(__dirname, 'seed_items.json');
 
 const src = fs.readFileSync(dartPath, 'utf8');
 
-// Grab each Item( ... ) block.
-const blocks = src.match(/Item\(([\s\S]*?)\),\s*\n\s*(?:Item\(|\];)/g) || [];
-
-// Simpler: split on "Item(" and take up to the matching close heuristically.
+// Extract each Item( ... ) block heuristically.
 const items = [];
 const re = /Item\(\s*([\s\S]*?)\n\s*\)/g;
 let m;

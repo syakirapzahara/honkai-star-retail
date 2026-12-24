@@ -1,5 +1,5 @@
 name: honkai_star_retail
-description: HSR themed retail mobile app
+description: Honkai Star Rail themed retail mobile & web application.
 publish_to: "none"
 version: 1.0.0+1
 
@@ -10,23 +10,17 @@ dependencies:
   flutter:
     sdk: flutter
 
+  # State & Networking
   provider: ^6.1.5+1
-  lucide_icons: ^0.257.0
-  uuid: ^4.5.1
-  intl: ^0.19.0
+  http: ^1.6.0
+  shared_preferences: ^2.5.3
+  google_sign_in: ^6.2.1
 
+  # UI & Visuals
+  lucide_icons: ^0.257.0
+  google_fonts: ^6.3.2
   animate_do: ^3.3.9
   carousel_slider: ^5.1.2
-  shimmer: ^3.0.0
-  flutter_spinkit: ^5.2.2
-  google_fonts: ^6.3.2
-  lottie: ^3.3.1
-  expandable: ^5.0.1
-  shared_preferences: ^2.5.3
-
-  google_sign_in: ^6.2.1
-  change_app_package_name: ^1.5.0
-  http: ^1.6.0
 
 dev_dependencies:
   flutter_test:

@@ -725,22 +725,26 @@ class _AdminHomeScreenState extends State<AdminHomeScreen>
           settings: settings,
           onTap: () =>
               setState(() => selectedItemId = selected ? null : item.id),
-          onUpdate: () => Navigator.push(
-            context,
-            MaterialPageRoute(builder: (_) => UpdateResourceScreen(item: item)),
-          ),
+          onUpdate: () async {
+            await Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => UpdateResourceScreen(item: item),
+              ),
+            );
+            if (!context.mounted) return;
+            await context.read<InventoryProvider>().loadItems();
+          },
           onDelete: () => showDialog(
             context: context,
             builder: (_) => DeleteModal(
               item: item,
               onConfirm: () async {
-                // Go through the provider: it deletes on the server AND
-                // reloads the list, so the removed item disappears at once.
+                // DeleteModal closes itself on tap; reload via provider.
                 final ok = await context
                     .read<InventoryProvider>()
                     .deleteItem(item.id);
                 if (!context.mounted) return;
-                Navigator.pop(context);
                 setState(() => selectedItemId = null);
                 if (ok) {
                   GalaxyToast.success(context, 'Item deleted');
@@ -761,8 +765,14 @@ class _AdminHomeScreenState extends State<AdminHomeScreen>
   Widget _buildFloatingAddButton(
       bool isDark, Color accent, SettingsProvider settings) {
     return GestureDetector(
-      onTap: () => Navigator.push(context,
-          MaterialPageRoute(builder: (_) => const AddResourceScreen())),
+      onTap: () async {
+        await Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => const AddResourceScreen()),
+        );
+        if (!mounted) return;
+        await context.read<InventoryProvider>().loadItems();
+      },
       child: Container(
         height: 60,
         width: double.infinity,

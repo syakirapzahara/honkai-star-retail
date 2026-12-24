@@ -2,7 +2,6 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:honkai_star_retail/core/utils/currency_formatter.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:provider/provider.dart';
 
@@ -45,9 +44,7 @@ class _UpdateResourceScreenState extends State<UpdateResourceScreen> {
     _nameController = TextEditingController(text: item.name);
     _descController = TextEditingController(text: item.desc);
     _priceController = TextEditingController(
-      text: CurrencyFormatter.format(item.price)
-          .replaceAll("Rp ", "")
-          .replaceAll("K", "000"),
+      text: item.price.toString(),
     );
     _stock = item.stock;
     _category = item.category;
@@ -688,14 +685,19 @@ class _UpdateResourceScreenState extends State<UpdateResourceScreen> {
 
   void _updateItem() async {
     if (_formKey.currentState!.validate()) {
+      final parsedPrice = int.tryParse(_priceController.text.trim());
+      if (parsedPrice == null || parsedPrice < 0) {
+        GalaxyToast.error(context, "Please enter a valid non-negative price");
+        return;
+      }
       final updatedItem = Item(
         id: widget.item.id,
-        name: _nameController.text,
+        name: _nameController.text.trim(),
         type: _category.toLowerCase().replaceAll(' ', ''),
         label: _category == 'RESOURCE' ? 'RES' : 'LC',
-        desc: _descController.text,
+        desc: _descController.text.trim(),
         stock: _stock,
-        price: int.parse(_priceController.text),
+        price: parsedPrice,
         emoji: widget.item.emoji,
         imagePath: _selectedImagePath,
         rarity: widget.item.rarity,

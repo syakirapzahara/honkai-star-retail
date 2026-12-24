@@ -672,23 +672,29 @@ class _AddResourceScreenState extends State<AddResourceScreen> {
   Future<void> _submit() async {
     if (_formKey.currentState!.validate()) {
       try {
+        final parsedPrice = int.tryParse(_priceController.text.trim());
+        if (parsedPrice == null || parsedPrice < 0) {
+          GalaxyToast.error(context, "Please enter a valid non-negative price");
+          return;
+        }
         final (ok, msg) = await Api.createResource({
-          "name": _nameController.text,
+          "name": _nameController.text.trim(),
           "type": _category.toLowerCase().replaceAll(' ', ''),
           "label": _category == 'RESOURCE' ? 'RES' : 'LC',
-          "description": _descController.text,
+          "description": _descController.text.trim(),
           "stock": _stock,
           "imagePath": _selectedImagePath,
-          "price": int.parse(_priceController.text),
+          "price": parsedPrice,
           "category": _category,
-      });
-      if (!mounted) return;
-      if (!ok) {
-        GalaxyToast.error(context, "Failed to add resource: $msg");
-        return;
-      }
-      GalaxyToast.success(context, "Resource added successfully");
-      Navigator.pop(context);
+          "eventTag": _eventTag,
+        });
+        if (!mounted) return;
+        if (!ok) {
+          GalaxyToast.error(context, "Failed to add resource: $msg");
+          return;
+        }
+        GalaxyToast.success(context, "Resource added successfully");
+        Navigator.pop(context);
       } catch (e) {
         if (mounted) GalaxyToast.error(context, "Failed to add resource: $e");
       }

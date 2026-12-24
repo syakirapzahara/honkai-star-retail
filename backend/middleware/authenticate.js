@@ -5,7 +5,7 @@ const ApiError = require('../utils/ApiError');
 
 function authenticate(req, res, next) {
   const header = req.headers['authorization'];
-  const raw = header && header.split(' ')[1];
+  const raw = header && header.startsWith('Bearer ') ? header.slice(7).trim() : null;
   if (!raw) return next(ApiError.unauthorized('Access token required'));
 
   try {

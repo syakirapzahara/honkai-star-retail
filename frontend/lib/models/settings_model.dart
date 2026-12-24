@@ -1,6 +1,3 @@
-// ignore: unused_import
-import 'package:flutter/material.dart';
-
 enum GalaxyIntensity { minimal, standard, ultra }
 
 enum FontPreset { orbitron, rajdhani, exo2 }

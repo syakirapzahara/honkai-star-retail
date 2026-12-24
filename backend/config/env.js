@@ -38,6 +38,12 @@ const config = {
     password: process.env.ADMIN_PASSWORD || 'admin123',
     phone: process.env.ADMIN_PHONE || '08123456789',
   },
+
+  demoUser: {
+    name: process.env.DEMO_USER_NAME || 'Trailblazer',
+    email: process.env.DEMO_USER_EMAIL || 'user@honkai.com',
+    password: process.env.DEMO_USER_PASSWORD || 'user123',
+  },
 };
 
 module.exports = config;

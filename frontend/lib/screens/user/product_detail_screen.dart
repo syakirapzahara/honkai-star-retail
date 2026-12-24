@@ -957,12 +957,13 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                       TextPosition(offset: _qtyController.text.length));
                   return;
                 }
-                if (parsed < 1)
+                if (parsed < 1) {
                   _qty = 1;
-                else if (parsed > widget.item.stock)
+                } else if (parsed > widget.item.stock) {
                   _qty = widget.item.stock;
-                else
+                } else {
                   _qty = parsed;
+                }
                 _qtyController.text = _qty.toString();
                 _qtyController.selection = TextSelection.fromPosition(
                     TextPosition(offset: _qtyController.text.length));

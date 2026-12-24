@@ -29,6 +29,16 @@ class _RegisterPageState extends State<RegisterPage> {
   bool _hidePassword = true;
   bool _hideConfirm = true;
 
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _emailController.dispose();
+    _phoneController.dispose();
+    _passController.dispose();
+    _confirmController.dispose();
+    super.dispose();
+  }
+
   void _handleRegister() async {
     if (!_formKey.currentState!.validate()) return;
 
@@ -36,9 +46,9 @@ class _RegisterPageState extends State<RegisterPage> {
 
     final error = await auth.register(
       name: _nameController.text.trim(),
-      email: _emailController.text,
+      email: _emailController.text.trim(),
       password: _passController.text,
-      phone: _phoneController.text,
+      phone: _phoneController.text.trim(),
     );
 
     if (mounted) {

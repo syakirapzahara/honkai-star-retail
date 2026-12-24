@@ -1,19 +1,27 @@
 // Checkout logic. Runs inside a DB TRANSACTION so stock + order rows either
 // all commit together or all roll back — no half-finished orders.
 
+const crypto = require('crypto');
 const { pool } = require('../database/pool');
 const productRepo = require('../repositories/product.repository');
 const orderRepo = require('../repositories/order.repository');
 const ApiError = require('../utils/ApiError');
 
+const ALLOWED_PAYMENTS = new Set(['qris', 'va']);
+
 function makeCode() {
-  return `HSR-${Math.floor(1000 + Math.random() * 9000)}`;
+  const ts = Date.now().toString(36).toUpperCase().slice(-4);
+  const rand = crypto.randomBytes(2).toString('hex').toUpperCase();
+  return `HSR-${ts}-${rand}`;
 }
 
 // items: [{ productId, quantity }], payment: 'qris' | 'va'
 async function checkout({ userId, items, payment = 'qris' }) {
   if (!Array.isArray(items) || items.length === 0) {
     throw ApiError.badRequest('Cart is empty');
+  }
+  if (!ALLOWED_PAYMENTS.has(payment)) {
+    throw ApiError.badRequest('Unsupported payment method');
   }
 
   const conn = await pool.promise().getConnection();

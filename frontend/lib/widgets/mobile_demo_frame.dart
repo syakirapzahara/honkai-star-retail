@@ -76,28 +76,15 @@ class MobileDemoFrame extends StatelessWidget {
             ),
           ),
 
-          // Centered phone mockup: render at native 1:1 scale when viewport
-          // fits, and scale down cleanly only on shorter laptop screens.
+          // Centered phone mockup: FittedBox keeps the exact 393x852 tall
+          // smartphone aspect ratio and fills the browser height cleanly.
           Center(
-            child: LayoutBuilder(
-              builder: (context, constraints) {
-                const chassisW = phoneWidth + 32;
-                const chassisH = phoneHeight + 24;
-                final availW = (constraints.maxWidth - 32).clamp(240.0, 9999.0);
-                final availH =
-                    (constraints.maxHeight - 28).clamp(400.0, 9999.0);
-                final scale = (availW / chassisW < availH / chassisH
-                        ? availW / chassisW
-                        : availH / chassisH)
-                    .clamp(0.5, 1.0);
-
-                final chassis = _buildPhoneChassis(phoneMedia);
-                if (scale >= 0.995) return chassis;
-                return Transform.scale(
-                  scale: scale,
-                  child: chassis,
-                );
-              },
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              child: FittedBox(
+                fit: BoxFit.contain,
+                child: _buildPhoneChassis(phoneMedia),
+              ),
             ),
           ),
         ],

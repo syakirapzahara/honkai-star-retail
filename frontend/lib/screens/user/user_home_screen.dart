@@ -1,5 +1,3 @@
-import 'dart:ui';
-
 import 'package:animate_do/animate_do.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
@@ -108,55 +106,30 @@ class _UserHomeScreenState extends State<UserHomeScreen> {
         ),
         const SizedBox(width: 10),
       ],
-      child: SingleChildScrollView(
-        physics: const BouncingScrollPhysics(),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            FadeInDown(
-              duration: const Duration(milliseconds: 600),
-              child: _buildWelcomeSection(isDark, settings),
+      child: CustomScrollView(
+        physics: settings.reduceMotion
+            ? const ClampingScrollPhysics()
+            : const BouncingScrollPhysics(),
+        slivers: [
+          SliverToBoxAdapter(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _buildWelcomeSection(isDark, settings),
+                if (!inventory.isLoading) _buildFeaturedCarousel(isDark),
+                _buildSearchBar(isDark),
+                _buildFilterTabs(isDark),
+                const SizedBox(height: 12),
+              ],
             ),
-            if (!inventory.isLoading)
-              FadeIn(
-                delay: const Duration(
-                  milliseconds: 300,
-                ),
-                child: _buildFeaturedCarousel(
-                  isDark,
-                ),
-              ),
-            FadeInUp(
-              duration: const Duration(
-                milliseconds: 600,
-              ),
-              delay: const Duration(
-                milliseconds: 400,
-              ),
-              child: _buildSearchBar(
-                isDark,
-              ),
-            ),
-            FadeInUp(
-              duration: const Duration(
-                milliseconds: 600,
-              ),
-              delay: const Duration(
-                milliseconds: 500,
-              ),
-              child: _buildFilterTabs(
-                isDark,
-              ),
-            ),
-            const SizedBox(height: 12),
-            _buildMarketplaceGrid(
-              filteredItems,
-              isDark,
-              settings,
-            ),
-            const SizedBox(height: 120),
-          ],
-        ),
+          ),
+          _buildMarketplaceSliver(
+            filteredItems,
+            isDark,
+            settings,
+          ),
+          const SliverToBoxAdapter(child: SizedBox(height: 100)),
+        ],
       ),
     );
   }
@@ -572,54 +545,45 @@ class _UserHomeScreenState extends State<UserHomeScreen> {
                     Positioned(
                       top: 16,
                       right: 16,
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(14),
-                        child: BackdropFilter(
-                          filter: ImageFilter.blur(
-                            sigmaX: 10,
-                            sigmaY: 10,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 6,
+                        ),
+                        decoration: BoxDecoration(
+                          color: isDark
+                              ? const Color(0xFF0A142C).withValues(alpha: 0.78)
+                              : Colors.black.withValues(alpha: 0.42),
+                          borderRadius: BorderRadius.circular(14),
+                          border: Border.all(
+                            color: isDark
+                                ? Colors.white12
+                                : Colors.white.withValues(alpha: 0.35),
                           ),
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 12,
-                              vertical: 6,
-                            ),
-                            decoration: BoxDecoration(
+                        ),
+                        child: Row(
+                          children: [
+                            Icon(
+                              LucideIcons.sparkles,
+                              size: 11,
                               color: isDark
-                                  ? Colors.black.withOpacity(0.28)
-                                  : Colors.white.withOpacity(0.18),
-                              borderRadius: BorderRadius.circular(14),
-                              border: Border.all(
+                                  ? AppTheme.hsrCyan
+                                  : const Color(0xFFFFF4CC),
+                            ),
+                            const SizedBox(width: 5),
+                            Text(
+                              'EVENT',
+                              style: AppFonts.orbitron(
+                                preset: settings.fontStyle,
                                 color: isDark
-                                    ? Colors.white10
-                                    : Colors.white.withOpacity(0.28),
+                                    ? AppTheme.hsrCyan
+                                    : const Color(0xFFFFF4CC),
+                                fontSize: 8,
+                                fontWeight: FontWeight.bold,
+                                letterSpacing: 1.2,
                               ),
                             ),
-                            child: Row(
-                              children: [
-                                Icon(
-                                  LucideIcons.sparkles,
-                                  size: 11,
-                                  color: isDark
-                                      ? AppTheme.hsrCyan
-                                      : const Color(0xFFFFF4CC),
-                                ),
-                                const SizedBox(width: 5),
-                                Text(
-                                  'EVENT',
-                                  style: AppFonts.orbitron(
-                                    preset: settings.fontStyle,
-                                    color: isDark
-                                        ? AppTheme.hsrCyan
-                                        : const Color(0xFFFFF4CC),
-                                    fontSize: 8,
-                                    fontWeight: FontWeight.bold,
-                                    letterSpacing: 1.2,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
+                          ],
                         ),
                       ),
                     ),
@@ -668,41 +632,36 @@ class _UserHomeScreenState extends State<UserHomeScreen> {
 
           ClipRRect(
             borderRadius: BorderRadius.circular(22),
-            child: BackdropFilter(
-              filter: ImageFilter.blur(
-                sigmaX: isDark ? 4 : 22,
-                sigmaY: isDark ? 10 : 22,
-              ),
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 350),
-                height: 46,
-                decoration: BoxDecoration(
-                  gradient: isDark
-                      ? LinearGradient(
-                          colors: [
-                            const Color(0xFF0A1230).withOpacity(0.92),
-                            const Color(0xFF101E42).withOpacity(0.88),
-                          ],
-                        )
-                      : LinearGradient(
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                          colors: [
-                            Colors.white.withOpacity(0.86),
-                            const Color(0xFFF5F8FF).withOpacity(0.76),
-                            const Color(0xFFE9F0FF).withOpacity(0.68),
-                          ],
-                        ),
-                  borderRadius: BorderRadius.circular(20),
-                  border: Border.all(
-                    color: isDark
-                        ? AppColors.border
-                        : AppColors.lBorderGlow.withOpacity(0.26),
-                    width: 1.2,
-                  ),
-                  boxShadow: [
-                    if (!isDark)
-                      BoxShadow(
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 240),
+              height: 46,
+              decoration: BoxDecoration(
+                gradient: isDark
+                    ? LinearGradient(
+                        colors: [
+                          const Color(0xFF0A1230).withValues(alpha: 0.94),
+                          const Color(0xFF101E42).withValues(alpha: 0.90),
+                        ],
+                      )
+                    : LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: [
+                          Colors.white.withValues(alpha: 0.92),
+                          const Color(0xFFF5F8FF).withValues(alpha: 0.86),
+                          const Color(0xFFE9F0FF).withValues(alpha: 0.82),
+                        ],
+                      ),
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(
+                  color: isDark
+                      ? AppColors.border
+                      : AppColors.lBorderGlow.withValues(alpha: 0.26),
+                  width: 1.2,
+                ),
+                boxShadow: [
+                  if (!isDark)
+                    BoxShadow(
                         color: Colors.white.withOpacity(0.70),
                         blurRadius: 10,
                         spreadRadius: -4,
@@ -771,7 +730,6 @@ class _UserHomeScreenState extends State<UserHomeScreen> {
                 ),
               ),
             ),
-          ),
         ],
       ),
     );
@@ -886,52 +844,42 @@ class _UserHomeScreenState extends State<UserHomeScreen> {
     );
   }
 
-  Widget _buildMarketplaceGrid(
+  Widget _buildMarketplaceSliver(
     List<Item> items,
     bool isDark,
     dynamic settings,
   ) {
     // LOADING: products are being fetched from the server.
     if (context.watch<InventoryProvider>().isLoading) {
-      return GalaxyStateView.loading(
-          context, isDark, 'SYNCING INTERASTRAL ARCHIVES...');
+      return SliverToBoxAdapter(
+        child: GalaxyStateView.loading(
+            context, isDark, 'SYNCING INTERASTRAL ARCHIVES...'),
+      );
     }
 
     // EMPTY: loaded, but nothing matched the search / filter.
     if (items.isEmpty) {
-      return GalaxyStateView.empty(isDark);
+      return SliverToBoxAdapter(child: GalaxyStateView.empty(isDark));
     }
 
-    return GridView.builder(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 24,
-      ),
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
-        childAspectRatio: 0.78,
-        crossAxisSpacing: 16,
-        mainAxisSpacing: 16,
-      ),
-      itemCount: items.length,
-      itemBuilder: (
-        context,
-        index,
-      ) {
-        return FadeInUp(
-          duration: const Duration(
-            milliseconds: 500,
-          ),
-          delay: Duration(
-            milliseconds: 120 * (index % 4),
-          ),
-          child: ProductCard(
+    // True lazy virtualization: only visible cards are built & painted.
+    return SliverPadding(
+      padding: const EdgeInsets.symmetric(horizontal: 24),
+      sliver: SliverGrid(
+        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 2,
+          childAspectRatio: 0.78,
+          crossAxisSpacing: 16,
+          mainAxisSpacing: 16,
+        ),
+        delegate: SliverChildBuilderDelegate(
+          (context, index) => ProductCard(
             item: items[index],
             isDark: isDark,
           ),
-        );
-      },
+          childCount: items.length,
+        ),
+      ),
     );
   }
 

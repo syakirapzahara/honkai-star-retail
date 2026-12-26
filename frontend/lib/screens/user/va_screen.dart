@@ -33,6 +33,7 @@ class VAScreen extends StatelessWidget {
     return GalaxyScreenWrapper(
       isDark: isDark,
       title: "BANKING TERMINAL",
+      useScroll: true,
       child: Padding(
         padding: const EdgeInsets.symmetric(
           horizontal: 24,

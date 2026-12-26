@@ -245,41 +245,43 @@ class EventCollectionScreen extends StatelessWidget {
           ),
         ),
 
-        // DARK MODE GLOWS
+        // DARK MODE GLOWS (zero-blur RadialGradient)
         if (isDark) ...[
           Positioned(
             top: -120,
             right: -80,
-            child: Container(
-              width: 260,
-              height: 260,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                boxShadow: [
-                  BoxShadow(
-                    color: accent.withOpacity(0.18),
-                    blurRadius: 140,
-                    spreadRadius: 30,
+            child: IgnorePointer(
+              child: Container(
+                width: 300,
+                height: 300,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: RadialGradient(
+                    colors: [
+                      accent.withValues(alpha: 0.22),
+                      accent.withValues(alpha: 0),
+                    ],
                   ),
-                ],
+                ),
               ),
             ),
           ),
           Positioned(
             bottom: -140,
             left: -100,
-            child: Container(
-              width: 280,
-              height: 280,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                boxShadow: [
-                  BoxShadow(
-                    color: accent.withOpacity(0.12),
-                    blurRadius: 160,
-                    spreadRadius: 40,
+            child: IgnorePointer(
+              child: Container(
+                width: 320,
+                height: 320,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: RadialGradient(
+                    colors: [
+                      accent.withValues(alpha: 0.16),
+                      accent.withValues(alpha: 0),
+                    ],
                   ),
-                ],
+                ),
               ),
             ),
           ),

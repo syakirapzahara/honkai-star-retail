@@ -32,29 +32,17 @@ class AdminHomeScreen extends StatefulWidget {
   State<AdminHomeScreen> createState() => _AdminHomeScreenState();
 }
 
-class _AdminHomeScreenState extends State<AdminHomeScreen>
-    with SingleTickerProviderStateMixin {
+class _AdminHomeScreenState extends State<AdminHomeScreen> {
   int? selectedItemId;
   String _searchQuery = "";
   String _activeCategory = "ALL";
-  late AnimationController _pulseController;
 
   @override
   void initState() {
     super.initState();
-    _pulseController = AnimationController(
-      vsync: this,
-      duration: const Duration(seconds: 3),
-    )..repeat(reverse: true);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       context.read<InventoryProvider>().loadItems();
     });
-  }
-
-  @override
-  void dispose() {
-    _pulseController.dispose();
-    super.dispose();
   }
 
   @override
@@ -89,28 +77,20 @@ class _AdminHomeScreenState extends State<AdminHomeScreen>
       title: "IPC COMMAND",
       child: Stack(
         children: [
-          // Atmospheric orbs
+          // Static radial atmospheric orbs (zero GPU blur cost)
           Positioned(
             top: -180,
             right: -120,
             child: IgnorePointer(
-              child: AnimatedBuilder(
-                animation: _pulseController,
-                builder: (context, _) => Container(
-                  width: 320,
-                  height: 320,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    boxShadow: [
-                      BoxShadow(
-                        color: accent.withOpacity(
-                          isDark
-                              ? 0.14 + (_pulseController.value * 0.03)
-                              : 0.08,
-                        ),
-                        blurRadius: 160,
-                        spreadRadius: 10,
-                      ),
+              child: Container(
+                width: 360,
+                height: 360,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: RadialGradient(
+                    colors: [
+                      accent.withValues(alpha: isDark ? 0.16 : 0.10),
+                      accent.withValues(alpha: 0),
                     ],
                   ),
                 ),
@@ -122,17 +102,17 @@ class _AdminHomeScreenState extends State<AdminHomeScreen>
             left: -120,
             child: IgnorePointer(
               child: Container(
-                width: 360,
-                height: 360,
+                width: 400,
+                height: 400,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  boxShadow: [
-                    BoxShadow(
-                      color:
-                          AppTheme.hsrPurple.withOpacity(isDark ? 0.12 : 0.05),
-                      blurRadius: 180,
-                    ),
-                  ],
+                  gradient: RadialGradient(
+                    colors: [
+                      AppTheme.hsrPurple
+                          .withValues(alpha: isDark ? 0.14 : 0.08),
+                      AppTheme.hsrPurple.withValues(alpha: 0),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -142,58 +122,74 @@ class _AdminHomeScreenState extends State<AdminHomeScreen>
               const SizedBox(height: 10),
               _buildHeader(isDark, accent, settings),
               Expanded(
-                child: ListView(
-                  physics: const BouncingScrollPhysics(),
-                  padding: const EdgeInsets.only(bottom: 140),
-                  children: [
-                    const SizedBox(height: 18),
-                    _buildStatsSection(
-                      isDark,
-                      accent,
-                      items.length,
-                      resourceCount,
-                      lowStockCount,
-                      settings,
+                child: CustomScrollView(
+                  physics: settings.reduceMotion
+                      ? const ClampingScrollPhysics()
+                      : const BouncingScrollPhysics(),
+                  slivers: [
+                    SliverToBoxAdapter(
+                      child: Column(
+                        children: [
+                          const SizedBox(height: 18),
+                          _buildStatsSection(
+                            isDark,
+                            accent,
+                            items.length,
+                            resourceCount,
+                            lowStockCount,
+                            settings,
+                          ),
+                          const SizedBox(height: 24),
+                          _buildSearchBar(isDark, accent),
+                          const SizedBox(height: 20),
+                          _buildFilterTabs(isDark, accent, settings),
+                          const SizedBox(height: 16),
+                        ],
+                      ),
                     ),
-                    const SizedBox(height: 24),
-                    _buildSearchBar(isDark, accent),
-                    const SizedBox(height: 20),
-                    _buildFilterTabs(isDark, accent, settings),
-                    const SizedBox(height: 16),
                     if (isLoading)
-                      Padding(
-                        padding: const EdgeInsets.only(top: 120),
-                        child: Center(
-                          child: Column(
-                            children: [
-                              SizedBox(
-                                width: 42,
-                                height: 42,
-                                child: CircularProgressIndicator(
-                                  strokeWidth: 2.4,
-                                  color: accent,
+                      SliverToBoxAdapter(
+                        child: Padding(
+                          padding: const EdgeInsets.only(top: 120),
+                          child: Center(
+                            child: Column(
+                              children: [
+                                SizedBox(
+                                  width: 42,
+                                  height: 42,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2.4,
+                                    color: accent,
+                                  ),
                                 ),
-                              ),
-                              const SizedBox(height: 24),
-                              Text(
-                                "SYNCING INTERASTRAL ARCHIVES",
-                                style: AppFonts.orbitron(
-                                  preset: settings.fontStyle,
-                                  color: accent,
-                                  fontSize: 10,
-                                  fontWeight: FontWeight.w800,
-                                  letterSpacing: 2,
+                                const SizedBox(height: 24),
+                                Text(
+                                  "SYNCING INTERASTRAL ARCHIVES",
+                                  style: AppFonts.orbitron(
+                                    preset: settings.fontStyle,
+                                    color: accent,
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.w800,
+                                    letterSpacing: 2,
+                                  ),
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
                         ),
                       )
                     else if (filteredItems.isEmpty)
-                      _buildEmptyState(isDark, accent, settings)
+                      SliverToBoxAdapter(
+                        child: _buildEmptyState(isDark, accent, settings),
+                      )
                     else
-                      _buildInventoryGrid(
-                          filteredItems, isDark, accent, settings),
+                      _buildInventorySliver(
+                        filteredItems,
+                        isDark,
+                        accent,
+                        settings,
+                      ),
+                    const SliverToBoxAdapter(child: SizedBox(height: 110)),
                   ],
                 ),
               ),
@@ -698,64 +694,68 @@ class _AdminHomeScreenState extends State<AdminHomeScreen>
   // ─────────────────────────────────────────────────────────────────────────────
   // Inventory Grid (redesigned cards to match user product cards)
   // ─────────────────────────────────────────────────────────────────────────────
-  Widget _buildInventoryGrid(
+  Widget _buildInventorySliver(
     List<Item> items,
     bool isDark,
     Color accent,
     SettingsProvider settings,
   ) {
-    return GridView.builder(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      padding: const EdgeInsets.fromLTRB(20, 4, 20, 110),
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
-        childAspectRatio: 0.78,
-        crossAxisSpacing: 16,
-        mainAxisSpacing: 16,
-      ),
-      itemCount: items.length,
-      itemBuilder: (context, index) {
-        final item = items[index];
-        final selected = selectedItemId == item.id;
-        return _AdminItemCard(
-          item: item,
-          isDark: isDark,
-          isSelected: selected,
-          settings: settings,
-          onTap: () =>
-              setState(() => selectedItemId = selected ? null : item.id),
-          onUpdate: () async {
-            await Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (_) => UpdateResourceScreen(item: item),
+    return SliverPadding(
+      padding: const EdgeInsets.fromLTRB(20, 4, 20, 16),
+      sliver: SliverGrid(
+        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 2,
+          childAspectRatio: 0.78,
+          crossAxisSpacing: 16,
+          mainAxisSpacing: 16,
+        ),
+        delegate: SliverChildBuilderDelegate(
+          (context, index) {
+            final item = items[index];
+            final selected = selectedItemId == item.id;
+            return RepaintBoundary(
+              child: _AdminItemCard(
+                item: item,
+                isDark: isDark,
+                isSelected: selected,
+                settings: settings,
+                onTap: () => setState(
+                    () => selectedItemId = selected ? null : item.id),
+                onUpdate: () async {
+                  await Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => UpdateResourceScreen(item: item),
+                    ),
+                  );
+                  if (!context.mounted) return;
+                  await context.read<InventoryProvider>().loadItems();
+                },
+                onDelete: () => showDialog(
+                  context: context,
+                  builder: (_) => DeleteModal(
+                    item: item,
+                    onConfirm: () async {
+                      // DeleteModal closes itself on tap; reload via provider.
+                      final ok = await context
+                          .read<InventoryProvider>()
+                          .deleteItem(item.id);
+                      if (!context.mounted) return;
+                      setState(() => selectedItemId = null);
+                      if (ok) {
+                        GalaxyToast.success(context, 'Item deleted');
+                      } else {
+                        GalaxyToast.error(context, 'Failed to delete item');
+                      }
+                    },
+                  ),
+                ),
               ),
             );
-            if (!context.mounted) return;
-            await context.read<InventoryProvider>().loadItems();
           },
-          onDelete: () => showDialog(
-            context: context,
-            builder: (_) => DeleteModal(
-              item: item,
-              onConfirm: () async {
-                // DeleteModal closes itself on tap; reload via provider.
-                final ok = await context
-                    .read<InventoryProvider>()
-                    .deleteItem(item.id);
-                if (!context.mounted) return;
-                setState(() => selectedItemId = null);
-                if (ok) {
-                  GalaxyToast.success(context, 'Item deleted');
-                } else {
-                  GalaxyToast.error(context, 'Failed to delete item');
-                }
-              },
-            ),
-          ),
-        );
-      },
+          childCount: items.length,
+        ),
+      ),
     );
   }
 

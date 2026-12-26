@@ -378,11 +378,6 @@ class _RegisterPageState extends State<RegisterPage> {
                     child: child,
                   );
                 },
-                onEnd: () {
-                  if (mounted) {
-                    setState(() {});
-                  }
-                },
                 child: Container(
                   decoration: BoxDecoration(
                     boxShadow: [

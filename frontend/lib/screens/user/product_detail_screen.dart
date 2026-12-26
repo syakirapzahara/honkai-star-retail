@@ -3,7 +3,6 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:honkai_star_retail/core/utils/currency_formatter.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
-import 'dart:ui';
 
 import '../../core/app_theme.dart';
 import '../../core/app_colors.dart';
@@ -124,9 +123,13 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
             ),
           ],
           SingleChildScrollView(
-            physics: isCompact
-                ? const NeverScrollableScrollPhysics()
-                : const BouncingScrollPhysics(),
+            physics: settings.reduceMotion
+                ? const AlwaysScrollableScrollPhysics(
+                    parent: ClampingScrollPhysics(),
+                  )
+                : const AlwaysScrollableScrollPhysics(
+                    parent: BouncingScrollPhysics(),
+                  ),
             padding: const EdgeInsets.fromLTRB(
               18,
               6,
@@ -431,17 +434,19 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
           Positioned(
             top: -40,
             right: -30,
-            child: Container(
-              width: 180,
-              height: 180,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                boxShadow: [
-                  BoxShadow(
-                      color: adaptiveColor.withOpacity(isDark ? 0.22 : 0.10),
-                      blurRadius: 120,
-                      spreadRadius: 10)
-                ],
+            child: IgnorePointer(
+              child: Container(
+                width: 220,
+                height: 220,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: RadialGradient(
+                    colors: [
+                      adaptiveColor.withValues(alpha: isDark ? 0.24 : 0.14),
+                      adaptiveColor.withValues(alpha: 0),
+                    ],
+                  ),
+                ),
               ),
             ),
           ),
@@ -449,17 +454,20 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
             bottom: -70,
             left: 0,
             right: 0,
-            child: Center(
-              child: Container(
-                width: 180,
-                height: 80,
-                decoration: BoxDecoration(
-                  boxShadow: [
-                    BoxShadow(
-                        color: adaptiveColor.withOpacity(isDark ? 0.22 : 0.12),
-                        blurRadius: 100,
-                        spreadRadius: 10)
-                  ],
+            child: IgnorePointer(
+              child: Center(
+                child: Container(
+                  width: 220,
+                  height: 120,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    gradient: RadialGradient(
+                      colors: [
+                        adaptiveColor.withValues(alpha: isDark ? 0.24 : 0.16),
+                        adaptiveColor.withValues(alpha: 0),
+                      ],
+                    ),
+                  ),
                 ),
               ),
             ),
@@ -796,38 +804,34 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
   }
 
   Widget _buildDescriptionGlassBox(bool isDark, SettingsProvider settings) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(30),
-      child: BackdropFilter(
-        filter: ImageFilter.blur(
-            sigmaX: isDark ? 12 : 24, sigmaY: isDark ? 12 : 24),
-        child: Container(
-          width: double.infinity,
-          padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
-            gradient: isDark
-                ? LinearGradient(colors: [
-                    Colors.white.withOpacity(0.04),
-                    Colors.white.withOpacity(0.02)
-                  ])
-                : LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                    colors: [
-                      const Color(0xFFF9FBFF).withOpacity(0.82),
-                      AppColors.lPurple.withOpacity(0.08)
-                    ],
-                  ),
-            borderRadius: BorderRadius.circular(30),
-            border: Border.all(
-                color: isDark
-                    ? Colors.white10
-                    : AppColors.lPurple.withOpacity(0.14)),
-            boxShadow: [
-              if (!isDark)
-                BoxShadow(
-                    color: AppColors.lBlue.withOpacity(0.08),
-                    blurRadius: 26,
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        gradient: isDark
+            ? LinearGradient(colors: [
+                const Color(0xFF101E42).withValues(alpha: 0.72),
+                const Color(0xFF0A142E).withValues(alpha: 0.65),
+              ])
+            : LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [
+                  const Color(0xFFF9FBFF).withValues(alpha: 0.90),
+                  AppColors.lPurple.withValues(alpha: 0.10),
+                ],
+              ),
+        borderRadius: BorderRadius.circular(26),
+        border: Border.all(
+          color: isDark
+              ? Colors.white12
+              : AppColors.lPurple.withValues(alpha: 0.16),
+        ),
+        boxShadow: [
+          if (!isDark)
+            BoxShadow(
+              color: AppColors.lBlue.withValues(alpha: 0.08),
+              blurRadius: 18,
                     spreadRadius: -10,
                     offset: const Offset(0, 14)),
             ],
@@ -874,8 +878,6 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
               ),
             ],
           ),
-        ),
-      ),
     );
   }
 
@@ -1192,12 +1194,12 @@ class _LightOrb extends StatelessWidget {
           height: size,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            boxShadow: [
-              BoxShadow(
-                  color: color,
-                  blurRadius: size * 0.65,
-                  spreadRadius: size * 0.12)
-            ],
+            gradient: RadialGradient(
+              colors: [
+                color,
+                color.withValues(alpha: 0),
+              ],
+            ),
           ),
         ),
       );

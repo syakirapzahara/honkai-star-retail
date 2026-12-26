@@ -1,3 +1,4 @@
+import 'dart:ui' show PointerDeviceKind;
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -79,6 +80,13 @@ class HSRApp extends StatelessWidget {
       // GLOBAL SETTINGS
       // ─────────────────────────────────────
       scrollBehavior: const MaterialScrollBehavior().copyWith(
+        dragDevices: const {
+          PointerDeviceKind.touch,
+          PointerDeviceKind.mouse,
+          PointerDeviceKind.trackpad,
+          PointerDeviceKind.stylus,
+          PointerDeviceKind.unknown,
+        },
         physics: settings.reduceMotion
             ? const ClampingScrollPhysics()
             : const BouncingScrollPhysics(),

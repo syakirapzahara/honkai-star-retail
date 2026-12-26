@@ -36,6 +36,7 @@ class SuccessScreen extends StatelessWidget {
       isDark: isDark,
       title: "TRANSACTION SUCCESS",
       showBackButton: false,
+      useScroll: true,
       child: Padding(
         padding: const EdgeInsets.symmetric(
           horizontal: 30,

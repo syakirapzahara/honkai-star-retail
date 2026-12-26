@@ -13,6 +13,9 @@ import 'core/app_theme.dart';
 import 'data/datasources/local_inventory_datasource.dart';
 import 'data/repositories/inventory_repository.dart';
 
+// WIDGETS
+import 'widgets/mobile_demo_frame.dart';
+
 // SCREENS
 import 'screens/auth/login_page.dart';
 
@@ -67,19 +70,14 @@ class HSRApp extends StatelessWidget {
 
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-
       title: 'Honkai Star Retail',
-
       themeMode: settings.isDarkMode ? ThemeMode.dark : ThemeMode.light,
-
       theme: lightTheme,
-
       darkTheme: darkTheme,
 
       // ─────────────────────────────────────
       // GLOBAL SETTINGS
       // ─────────────────────────────────────
-
       scrollBehavior: const MaterialScrollBehavior().copyWith(
         physics: settings.reduceMotion
             ? const ClampingScrollPhysics()
@@ -87,28 +85,22 @@ class HSRApp extends StatelessWidget {
       ),
 
       builder: (context, child) {
-        return MediaQuery(
-          data: MediaQuery.of(context).copyWith(
-            textScaler: TextScaler.linear(
-              settings.fontScale,
-            ),
-          ),
-          child: child!,
+        return MobileDemoFrame(
+          isDark: settings.isDarkMode,
+          fontScale: settings.fontScale,
+          child: child ?? const SizedBox.shrink(),
         );
       },
 
       // ─────────────────────────────────────
       // GLOBAL PAGE TRANSITIONS
       // ─────────────────────────────────────
-
       themeAnimationCurve: Curves.easeOutCubic,
-
       themeAnimationDuration: const Duration(milliseconds: 450),
 
       // ─────────────────────────────────────
       // HOME
       // ─────────────────────────────────────
-
       home: const LoginPage(),
     );
   }

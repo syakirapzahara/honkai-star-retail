@@ -3,6 +3,9 @@
 .env.*
 !.env.example
 
+# Netlify local link state
+.netlify/
+
 # Node / Backend
 node_modules/
 npm-debug.log*

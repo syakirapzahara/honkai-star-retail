@@ -2,6 +2,8 @@
 
 A full-stack **Honkai: Star Rail** themed retail & inventory management application built with **Flutter** (Mobile & Web) and a layered **Node.js / Express + MySQL** REST API.
 
+- **Live Mobile Demo (Netlify):** [https://honkai-star-retail.netlify.app](https://honkai-star-retail.netlify.app) *(renders inside an interactive phone frame on desktop, fullscreen on mobile devices)*
+
 ---
 
 ## Features
@@ -124,3 +126,22 @@ Base URL: `/api` — see [`backend/README.md`](backend/README.md) for full reque
 - **Auth**: `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/google`, `PUT /api/auth/profile`
 - **Products**: `GET /api/products` (`?event=<tag>`, `?all=true`), `GET /api/products/:id`, `POST / PUT / DELETE /api/products` *(admin)*
 - **Orders**: `POST /api/orders/checkout`, `GET /api/orders` *(authenticated)*
+
+---
+
+## Deployment
+
+### Frontend (Netlify — Flutter Web)
+The web build automatically wraps itself inside a realistic smartphone chassis (`393×852`) on desktop browsers while switching to native fullscreen on mobile phones. When hosted without `API_URL`, it runs in **Hybrid Auto Demo Mode** so every feature (auth, catalogue, checkout, admin CRUD) works out of the box.
+
+To rebuild and connect a live backend:
+```bash
+cd frontend
+flutter build web --release --dart-define=API_URL=https://your-backend.onrender.com
+```
+
+### Backend (Render + Cloud MySQL)
+A [`render.yaml`](render.yaml) blueprint is included for deploying `backend/` to Render. For managed MySQL providers (TiDB Cloud, Aiven, Railway), enable TLS and skip database creation via environment variables:
+- `DB_SSL=true`
+- `DB_SKIP_CREATE=true`
+

@@ -1,7 +1,8 @@
 // HTTP client for the Honkai Star Retail backend.
 //
-// Every call returns a typed result so the UI can show a real error message
-// instead of silently failing. Admin + checkout calls send the JWT.
+// Automatically delegates to DemoBackend when ApiConfig.isDemoMode is true
+// (e.g. standalone Netlify preview without API_URL), and uses the real Express
+// REST API whenever a backend URL is configured or running locally.
 
 import 'dart:async';
 import 'dart:convert';
@@ -9,6 +10,7 @@ import 'package:http/http.dart' as http;
 import 'package:google_sign_in/google_sign_in.dart';
 
 import 'api_config.dart';
+import 'demo_backend.dart';
 import '../models/item_model.dart';
 
 class Api {
@@ -24,6 +26,9 @@ class Api {
     String password,
     String phone,
   ) async {
+    if (ApiConfig.isDemoMode) {
+      return DemoBackend.registerUser(name, email, password, phone);
+    }
     try {
       final res = await http
           .post(
@@ -51,6 +56,9 @@ class Api {
     String email,
     String password,
   ) async {
+    if (ApiConfig.isDemoMode) {
+      return DemoBackend.loginUser(email, password);
+    }
     try {
       final res = await http
           .post(
@@ -68,6 +76,9 @@ class Api {
   }
 
   static Future<(bool, dynamic)> loginWithGoogle() async {
+    if (ApiConfig.isDemoMode) {
+      return DemoBackend.loginUser('user@honkai.com', 'user123');
+    }
     try {
       final googleUser = await GoogleSignIn(
         scopes: ['email', 'profile'],
@@ -101,6 +112,9 @@ class Api {
     String name,
     String email,
   ) async {
+    if (ApiConfig.isDemoMode) {
+      return DemoBackend.updateUserProfile(id, name, email);
+    }
     try {
       // id comes from the token on the server; we only send the new values.
       final res = await http
@@ -121,6 +135,7 @@ class Api {
   // ======================= PRODUCTS =======================
 
   static Future<List<Item>> fetchMainItems() async {
+    if (ApiConfig.isDemoMode) return DemoBackend.fetchMainItems();
     final res = await http
         .get(Uri.parse('${ApiConfig.baseUrl}/products'))
         .timeout(_timeout);
@@ -128,6 +143,7 @@ class Api {
   }
 
   static Future<List<Item>> fetchEventItems(String eventTag) async {
+    if (ApiConfig.isDemoMode) return DemoBackend.fetchEventItems(eventTag);
     final encoded = Uri.encodeQueryComponent(eventTag);
     final res = await http
         .get(Uri.parse('${ApiConfig.baseUrl}/products?event=$encoded'))
@@ -136,6 +152,7 @@ class Api {
   }
 
   static Future<List<Item>> fetchAllItems() async {
+    if (ApiConfig.isDemoMode) return DemoBackend.fetchAllItems();
     final res = await http
         .get(Uri.parse('${ApiConfig.baseUrl}/products?all=true'))
         .timeout(_timeout);
@@ -146,6 +163,7 @@ class Api {
   static Future<(bool, String)> createResource(
     Map<String, dynamic> data,
   ) async {
+    if (ApiConfig.isDemoMode) return DemoBackend.createResource(data);
     try {
       final res = await http
           .post(
@@ -168,6 +186,7 @@ class Api {
     int id,
     Map<String, dynamic> data,
   ) async {
+    if (ApiConfig.isDemoMode) return DemoBackend.updateResource(id, data);
     try {
       final res = await http
           .put(
@@ -185,6 +204,7 @@ class Api {
   }
 
   static Future<bool> deleteResource(int id) async {
+    if (ApiConfig.isDemoMode) return DemoBackend.deleteResource(id);
     try {
       final res = await http
           .delete(
@@ -205,6 +225,7 @@ class Api {
     List<Map<String, dynamic>> items,
     String payment,
   ) async {
+    if (ApiConfig.isDemoMode) return DemoBackend.checkout(items, payment);
     try {
       final res = await http
           .post(

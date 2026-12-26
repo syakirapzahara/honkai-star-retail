@@ -22,12 +22,20 @@ const config = {
   },
 
   db: {
-    host: process.env.DB_HOST || 'localhost',
-    port: parseInt(process.env.DB_PORT || '3306', 10),
-    user: process.env.DB_USER || 'root',
-    password: process.env.DB_PASSWORD || '',
-    database: process.env.DB_NAME || 'Honkai_Star_Retail',
+    host: process.env.DB_HOST || process.env.MYSQLHOST || 'localhost',
+    port: parseInt(process.env.DB_PORT || process.env.MYSQLPORT || '3306', 10),
+    user: process.env.DB_USER || process.env.MYSQLUSER || 'root',
+    password: process.env.DB_PASSWORD || process.env.MYSQLPASSWORD || '',
+    database: process.env.DB_NAME || process.env.MYSQLDATABASE || 'Honkai_Star_Retail',
     connectionLimit: parseInt(process.env.DB_POOL_LIMIT || '10', 10),
+    ssl:
+      process.env.DB_SSL === 'true'
+        ? {
+            minVersion: 'TLSv1.2',
+            rejectUnauthorized: process.env.DB_SSL_REJECT_UNAUTHORIZED !== 'false',
+          }
+        : undefined,
+    skipCreateDatabase: process.env.DB_SKIP_CREATE === 'true',
   },
 
   bcryptRounds: parseInt(process.env.BCRYPT_ROUNDS || '10', 10),

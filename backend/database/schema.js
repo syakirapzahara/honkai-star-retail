@@ -12,20 +12,24 @@ const bcrypt = require('bcrypt');
 const config = require('../config/env');
 
 async function initSchema() {
-  // Connect WITHOUT a database so we can create it on first boot.
+  // Connect WITHOUT a database unless DB_SKIP_CREATE=true (for managed cloud DBs).
   const root = await mysql.createConnection({
     host: config.db.host,
     port: config.db.port,
     user: config.db.user,
     password: config.db.password,
+    database: config.db.skipCreateDatabase ? config.db.database : undefined,
+    ssl: config.db.ssl,
     multipleStatements: false,
   });
 
   try {
-    await root.query(
-      `CREATE DATABASE IF NOT EXISTS \`${config.db.database}\``
-    );
-    await root.query(`USE \`${config.db.database}\``);
+    if (!config.db.skipCreateDatabase) {
+      await root.query(
+        `CREATE DATABASE IF NOT EXISTS \`${config.db.database}\``
+      );
+      await root.query(`USE \`${config.db.database}\``);
+    }
 
     await root.query(`
       CREATE TABLE IF NOT EXISTS users (

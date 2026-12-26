@@ -7,7 +7,6 @@ import '../core/app_fonts.dart';
 import '../core/utils/currency_formatter.dart';
 
 import '../models/item_model.dart';
-import '../models/settings_model.dart';
 
 import '../providers/cart_provider.dart';
 import '../providers/settings_provider.dart';
@@ -15,8 +14,8 @@ import '../providers/settings_provider.dart';
 import '../screens/user/product_detail_screen.dart';
 import 'common/common.dart';
 
-/// Grid card for one product. Optimized with RepaintBoundary, cached image
-/// decode size, and zero per-card BackdropFilter so scrolling stays 60fps.
+/// Futuristic HSR-styled product card with rarity-driven holographic glow,
+/// top accent bar, vivid item showcase stage, and high-contrast gradient CTA.
 class ProductCard extends StatefulWidget {
   final Item item;
   final bool isDark;
@@ -47,23 +46,20 @@ class _ProductCardState extends State<ProductCard> {
   @override
   Widget build(BuildContext context) {
     final settings = context.watch<SettingsProvider>();
-    final bool isUltra = settings.intensity == GalaxyIntensity.ultra;
-
-    final themeColor = widget.item.category == 'RESOURCE'
-        ? AppTheme.hsrCyan
-        : AppTheme.hsrPurple;
-
-    final rarityColor = widget.item.rarity == '5-star'
-        ? (widget.isDark ? const Color(0xFFFFD84D) : const Color(0xFFF5A623))
-        : widget.item.rarity == '4-star'
-            ? const Color(0xFFB889FF)
-            : const Color(0xFF6EC8FF);
-
-    final labelBgLightMode = widget.item.label == 'LC'
-        ? const Color(0xFFC4B5FD).withValues(alpha: 0.90)
-        : const Color(0xFFA5F3FC).withValues(alpha: 0.90);
-
+    final bool isDark = widget.isDark;
     final bool outOfStock = widget.item.stock <= 0;
+
+    final Color rarityColor = widget.item.rarity == '5-star'
+        ? (isDark ? const Color(0xFFFFD86B) : const Color(0xFFE59A12))
+        : widget.item.rarity == '4-star'
+            ? (isDark ? const Color(0xFFB58CFF) : const Color(0xFF8358E8))
+            : (isDark ? const Color(0xFF38D9FF) : const Color(0xFF1F8AE6));
+
+    final int starCount = widget.item.rarity == '5-star'
+        ? 5
+        : widget.item.rarity == '4-star'
+            ? 4
+            : 3;
 
     return RepaintBoundary(
       child: MouseRegion(
@@ -82,314 +78,350 @@ class _ProductCardState extends State<ProductCard> {
             );
           },
           child: AnimatedScale(
-            duration: const Duration(milliseconds: 160),
-            scale: _isDown ? 0.975 : 1,
+            duration: const Duration(milliseconds: 150),
+            scale: _isDown ? 0.965 : 1.0,
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 220),
               curve: Curves.easeOutQuart,
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(24),
-                gradient: widget.isDark
+                borderRadius: BorderRadius.circular(20),
+                gradient: isDark
                     ? const LinearGradient(
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
-                        colors: [Color(0xFF101A3A), Color(0xFF15224D)],
+                        colors: [
+                          Color(0xFF121F46),
+                          Color(0xFF0C1532),
+                        ],
                       )
                     : LinearGradient(
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
                         colors: [
-                          Colors.white.withValues(alpha: 0.90),
-                          const Color(0xFFF6F9FF).withValues(alpha: 0.84),
-                          const Color(0xFFE8EEFF).withValues(alpha: 0.78),
+                          Colors.white.withValues(alpha: 0.96),
+                          const Color(0xFFEEF4FF).withValues(alpha: 0.92),
                         ],
                       ),
                 border: Border.all(
                   color: _isHover
-                      ? themeColor.withValues(
-                          alpha: widget.isDark ? 0.55 : 0.40)
-                      : (widget.isDark
-                          ? Colors.white10
-                          : Colors.white.withValues(alpha: 0.65)),
-                  width: _isHover ? 1.4 : 1,
+                      ? rarityColor.withValues(alpha: isDark ? 0.80 : 0.65)
+                      : rarityColor.withValues(alpha: isDark ? 0.30 : 0.28),
+                  width: _isHover ? 1.5 : 1.1,
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: themeColor.withValues(
+                    color: rarityColor.withValues(
                       alpha: _isHover
-                          ? (widget.isDark ? 0.22 : 0.20)
-                          : (widget.isDark ? 0.10 : 0.10),
+                          ? (isDark ? 0.28 : 0.22)
+                          : (isDark ? 0.12 : 0.10),
                     ),
-                    blurRadius: _isHover ? 24 : 12,
-                    spreadRadius: -6,
-                    offset: const Offset(0, 10),
+                    blurRadius: _isHover ? 22 : 12,
+                    spreadRadius: -5,
+                    offset: const Offset(0, 8),
                   ),
                 ],
               ),
-              child: Column(
-                children: [
-                  Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(12, 12, 12, 4),
-                      child: Stack(
-                        children: [
-                          // GLASS IMAGE AREA
-                          Container(
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(20),
-                              border: Border.all(
-                                color: widget.isDark
-                                    ? Colors.white.withValues(alpha: 0.04)
-                                    : Colors.white.withValues(alpha: 0.72),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(19),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    // LUMINOUS RARITY ACCENT BAR AT TOP
+                    Container(
+                      height: 3,
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          colors: [
+                            rarityColor.withValues(alpha: 0.25),
+                            rarityColor,
+                            rarityColor.withValues(alpha: 0.25),
+                          ],
+                        ),
+                      ),
+                    ),
+
+                    // SHOWCASE STAGE
+                    Expanded(
+                      flex: 11,
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(9, 9, 9, 4),
+                        child: Container(
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(14),
+                            gradient: RadialGradient(
+                              center: const Alignment(0, -0.05),
+                              radius: 0.92,
+                              colors: isDark
+                                  ? [
+                                      rarityColor.withValues(alpha: 0.30),
+                                      const Color(0xFF12214A)
+                                          .withValues(alpha: 0.85),
+                                      const Color(0xFF070E22),
+                                    ]
+                                  : [
+                                      rarityColor.withValues(alpha: 0.22),
+                                      const Color(0xFFEAF2FF),
+                                      const Color(0xFFDCE8FA),
+                                    ],
+                              stops: const [0.0, 0.55, 1.0],
+                            ),
+                            border: Border.all(
+                              color: rarityColor.withValues(
+                                alpha: isDark ? 0.20 : 0.22,
                               ),
-                              gradient: LinearGradient(
-                                begin: Alignment.topLeft,
-                                end: Alignment.bottomRight,
-                                colors: widget.isDark
-                                    ? [
-                                        themeColor.withValues(
-                                            alpha: _isHover ? 0.16 : 0.08),
-                                        Colors.transparent,
-                                      ]
-                                    : [
-                                        themeColor.withValues(
-                                            alpha: _isHover ? 0.18 : 0.11),
-                                        Colors.white.withValues(alpha: 0.05),
-                                        Colors.transparent,
-                                      ],
-                              ),
+                              width: 0.9,
                             ),
                           ),
-
-                          // SOFT RADIAL GLOW (zero-blur GPU cost)
-                          Positioned(
-                            bottom: -18,
-                            right: -18,
-                            child: IgnorePointer(
-                              child: Container(
-                                width: isUltra ? 120 : 96,
-                                height: isUltra ? 120 : 96,
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  gradient: RadialGradient(
-                                    colors: [
-                                      themeColor.withValues(
-                                          alpha: widget.isDark ? 0.24 : 0.22),
-                                      themeColor.withValues(alpha: 0),
-                                    ],
+                          child: Stack(
+                            children: [
+                              // Subtle orbital ring behind artwork
+                              Center(
+                                child: Container(
+                                  width: 82,
+                                  height: 82,
+                                  decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    border: Border.all(
+                                      color: rarityColor.withValues(
+                                          alpha: isDark ? 0.24 : 0.22),
+                                      width: 1,
+                                    ),
                                   ),
                                 ),
                               ),
-                            ),
-                          ),
 
-                          // IMAGE
-                          Center(
-                            child: widget.item.imagePath != null
-                                ? Hero(
-                                    tag: 'item-${widget.item.id}',
-                                    child: Padding(
-                                      padding: const EdgeInsets.all(12),
-                                      child: Image.asset(
-                                        widget.item.imagePath!,
-                                        fit: BoxFit.contain,
-                                        cacheWidth: 256,
-                                        filterQuality: FilterQuality.medium,
-                                        errorBuilder: (_, __, ___) => Text(
-                                          widget.item.emoji,
-                                          style: const TextStyle(fontSize: 42),
+                              // ITEM ARTWORK (bigger & brighter)
+                              Center(
+                                child: widget.item.imagePath != null
+                                    ? Hero(
+                                        tag: 'item-${widget.item.id}',
+                                        child: Padding(
+                                          padding: const EdgeInsets.all(8),
+                                          child: Image.asset(
+                                            widget.item.imagePath!,
+                                            fit: BoxFit.contain,
+                                            cacheWidth: 256,
+                                            filterQuality: FilterQuality.medium,
+                                            errorBuilder: (_, __, ___) => Text(
+                                              widget.item.emoji,
+                                              style:
+                                                  const TextStyle(fontSize: 40),
+                                            ),
+                                          ),
+                                        ),
+                                      )
+                                    : Text(
+                                        widget.item.emoji,
+                                        style: const TextStyle(fontSize: 40),
+                                      ),
+                              ),
+
+                              // CRISP CATEGORY BADGE
+                              Positioned(
+                                top: 7,
+                                right: 7,
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 7, vertical: 3),
+                                  decoration: BoxDecoration(
+                                    color: isDark
+                                        ? const Color(0xFF060E20)
+                                            .withValues(alpha: 0.86)
+                                        : Colors.white.withValues(alpha: 0.90),
+                                    borderRadius: BorderRadius.circular(8),
+                                    border: Border.all(
+                                      color: rarityColor.withValues(alpha: 0.55),
+                                      width: 0.9,
+                                    ),
+                                  ),
+                                  child: Text(
+                                    widget.item.label,
+                                    style: AppFonts.orbitron(
+                                      preset: settings.fontStyle,
+                                      color: isDark
+                                          ? rarityColor
+                                          : const Color(0xFF1A2747),
+                                      fontSize: 8,
+                                      fontWeight: FontWeight.w900,
+                                      letterSpacing: 0.9,
+                                    ),
+                                  ),
+                                ),
+                              ),
+
+                              // OUT OF STOCK OVERLAY
+                              if (outOfStock)
+                                Positioned.fill(
+                                  child: Container(
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(14),
+                                      color:
+                                          Colors.black.withValues(alpha: 0.52),
+                                    ),
+                                    alignment: Alignment.center,
+                                    child: Container(
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 10, vertical: 5),
+                                      decoration: BoxDecoration(
+                                        color: const Color(0xFFFF4466)
+                                            .withValues(alpha: 0.94),
+                                        borderRadius: BorderRadius.circular(8),
+                                      ),
+                                      child: Text(
+                                        'OUT OF STOCK',
+                                        style: AppFonts.orbitron(
+                                          preset: settings.fontStyle,
+                                          color: Colors.white,
+                                          fontSize: 8,
+                                          fontWeight: FontWeight.w900,
+                                          letterSpacing: 1,
                                         ),
                                       ),
                                     ),
-                                  )
-                                : Text(
-                                    widget.item.emoji,
-                                    style: const TextStyle(fontSize: 42),
                                   ),
-                          ),
-
-                          // LABEL CHIP (no BackdropFilter for 60fps scroll)
-                          Positioned(
-                            top: 10,
-                            right: 10,
-                            child: Container(
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: 8, vertical: 4),
-                              decoration: BoxDecoration(
-                                color: widget.isDark
-                                    ? const Color(0xFF0A142C)
-                                        .withValues(alpha: 0.78)
-                                    : labelBgLightMode,
-                                borderRadius: BorderRadius.circular(10),
-                                border: Border.all(
-                                  color: widget.isDark
-                                      ? Colors.white12
-                                      : Colors.white.withValues(alpha: 0.55),
-                                  width: 0.8,
                                 ),
-                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+
+                    // INFO + CTA FOOTER
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(11, 6, 11, 10),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          SizedBox(
+                            height: 28,
+                            child: Align(
+                              alignment: Alignment.centerLeft,
                               child: Text(
-                                widget.item.label,
+                                widget.item.name,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
                                 style: AppFonts.orbitron(
                                   preset: settings.fontStyle,
-                                  color: widget.isDark
-                                      ? Colors.white70
-                                      : const Color(0xFF1A2A4A),
-                                  fontSize: 7,
+                                  color: isDark
+                                      ? Colors.white
+                                      : AppTheme.stellarText,
                                   fontWeight: FontWeight.w800,
-                                  letterSpacing: 1,
+                                  fontSize: 10.8,
+                                  letterSpacing: 0.3,
+                                  height: 1.2,
                                 ),
                               ),
                             ),
                           ),
-
-                          // OUT OF STOCK overlay
-                          if (outOfStock)
-                            Positioned.fill(
-                              child: Container(
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(20),
-                                  color: Colors.black.withValues(alpha: 0.42),
-                                ),
-                                alignment: Alignment.center,
-                                child: Container(
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 10, vertical: 5),
-                                  decoration: BoxDecoration(
-                                    color: const Color(0xFFFF5C7A)
-                                        .withValues(alpha: 0.92),
-                                    borderRadius: BorderRadius.circular(8),
-                                  ),
-                                  child: Text(
-                                    'OUT OF STOCK',
-                                    style: AppFonts.orbitron(
-                                      preset: settings.fontStyle,
-                                      color: Colors.white,
-                                      fontSize: 7.5,
-                                      fontWeight: FontWeight.w900,
-                                      letterSpacing: 1,
-                                    ),
-                                  ),
+                          const SizedBox(height: 4),
+                          Row(
+                            children: List.generate(
+                              starCount,
+                              (_) => Padding(
+                                padding: const EdgeInsets.only(right: 1.5),
+                                child: Icon(
+                                  Icons.star_rounded,
+                                  size: 13,
+                                  color: rarityColor,
                                 ),
                               ),
                             ),
+                          ),
+                          const SizedBox(height: 8),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              Expanded(
+                                child: Row(
+                                  children: [
+                                    Container(
+                                      padding: const EdgeInsets.all(3.5),
+                                      decoration: BoxDecoration(
+                                        shape: BoxShape.circle,
+                                        color: isDark
+                                            ? AppTheme.hsrGold
+                                                .withValues(alpha: 0.16)
+                                            : const Color(0xFFFFD86B)
+                                                .withValues(alpha: 0.32),
+                                      ),
+                                      child: Icon(
+                                        LucideIcons.badgeDollarSign,
+                                        size: 12,
+                                        color: isDark
+                                            ? AppTheme.hsrGold
+                                            : const Color(0xFFD49200),
+                                      ),
+                                    ),
+                                    const SizedBox(width: 5),
+                                    Flexible(
+                                      child: Text(
+                                        CurrencyFormatter.format(
+                                            widget.item.price),
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: AppFonts.orbitron(
+                                          preset: settings.fontStyle,
+                                          color: isDark
+                                              ? const Color(0xFFFFDF73)
+                                              : const Color(0xFFB37B00),
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w900,
+                                          letterSpacing: 0.2,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              const SizedBox(width: 6),
+                              GestureDetector(
+                                onTap: () => _addToCart(context),
+                                child: Container(
+                                  width: 32,
+                                  height: 32,
+                                  decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    gradient: outOfStock
+                                        ? null
+                                        : const LinearGradient(
+                                            begin: Alignment.topLeft,
+                                            end: Alignment.bottomRight,
+                                            colors: [
+                                              AppTheme.hsrCyan,
+                                              AppTheme.hsrPurple,
+                                            ],
+                                          ),
+                                    color: outOfStock
+                                        ? Colors.white.withValues(alpha: 0.08)
+                                        : null,
+                                    boxShadow: outOfStock
+                                        ? null
+                                        : [
+                                            BoxShadow(
+                                              color: AppTheme.hsrCyan
+                                                  .withValues(alpha: 0.35),
+                                              blurRadius: 10,
+                                              offset: const Offset(0, 3),
+                                            ),
+                                          ],
+                                  ),
+                                  child: Icon(
+                                    LucideIcons.plus,
+                                    size: 15,
+                                    color: outOfStock
+                                        ? Colors.white30
+                                        : Colors.white,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
                         ],
                       ),
                     ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(14, 0, 14, 12),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          widget.item.name,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: AppFonts.orbitron(
-                            preset: settings.fontStyle,
-                            color: widget.isDark
-                                ? Colors.white.withValues(alpha: 0.94)
-                                : AppTheme.stellarText,
-                            fontWeight: FontWeight.w700,
-                            fontSize: 11.8,
-                            letterSpacing: 0.4,
-                            height: 1.2,
-                          ),
-                        ),
-                        const SizedBox(height: 6),
-                        Row(
-                          children: List.generate(
-                            widget.item.rarity == '5-star'
-                                ? 5
-                                : widget.item.rarity == '4-star'
-                                    ? 4
-                                    : 3,
-                            (index) => Padding(
-                              padding: const EdgeInsets.only(right: 2),
-                              child: Icon(
-                                Icons.star_rounded,
-                                size: 14,
-                                color: rarityColor,
-                              ),
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 10),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Flexible(
-                              child: Row(
-                                children: [
-                                  Container(
-                                    padding: const EdgeInsets.all(4),
-                                    decoration: BoxDecoration(
-                                      shape: BoxShape.circle,
-                                      color: widget.isDark
-                                          ? AppTheme.hsrGold
-                                              .withValues(alpha: 0.12)
-                                          : const Color(0xFFFFD86B)
-                                              .withValues(alpha: 0.26),
-                                    ),
-                                    child: Icon(
-                                      LucideIcons.badgeDollarSign,
-                                      size: 13,
-                                      color: widget.isDark
-                                          ? AppTheme.hsrGold
-                                          : const Color(0xFFE0A92B),
-                                    ),
-                                  ),
-                                  const SizedBox(width: 6),
-                                  Flexible(
-                                    child: Text(
-                                      CurrencyFormatter.format(
-                                          widget.item.price),
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: AppFonts.orbitron(
-                                        preset: settings.fontStyle,
-                                        color: widget.isDark
-                                            ? AppTheme.hsrGold
-                                            : const Color(0xFFB8860B),
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.w900,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            GestureDetector(
-                              onTap: () => _addToCart(context),
-                              child: Container(
-                                padding: const EdgeInsets.all(10),
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  gradient: LinearGradient(
-                                    begin: Alignment.topLeft,
-                                    end: Alignment.bottomRight,
-                                    colors: [
-                                      themeColor.withValues(
-                                          alpha: _isHover ? 0.32 : 0.18),
-                                      themeColor.withValues(
-                                          alpha: _isHover ? 0.16 : 0.08),
-                                    ],
-                                  ),
-                                  border: Border.all(
-                                    color: themeColor.withValues(alpha: 0.30),
-                                  ),
-                                ),
-                                child: Icon(LucideIcons.plus,
-                                    size: 14, color: themeColor),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),

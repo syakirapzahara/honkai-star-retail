@@ -264,67 +264,116 @@ class GalaxyScreenWrapper extends StatelessWidget {
     SettingsProvider settings,
   ) {
     final isDark = settings.isDarkMode;
+    final hasMultipleActions = actions != null && actions!.length > 1;
+    final leftAlignTitle = !showBackButton && hasMultipleActions;
+
     final content = Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 10,
-        vertical: 14,
+      padding: EdgeInsets.fromLTRB(
+        leftAlignTitle ? 18 : 12,
+        12,
+        12,
+        12,
       ),
       decoration: BoxDecoration(
         color: isDark
             ? (kIsWeb
-                ? const Color(0xFF071126).withValues(alpha: 0.86)
-                : Colors.black.withValues(alpha: 0.16))
+                ? const Color(0xFF071126).withValues(alpha: 0.90)
+                : Colors.black.withValues(alpha: 0.24))
             : (kIsWeb
-                ? const Color(0xFFF2F7FF).withValues(alpha: 0.88)
-                : Colors.white.withValues(alpha: 0.42)),
+                ? const Color(0xFFF2F7FF).withValues(alpha: 0.92)
+                : Colors.white.withValues(alpha: 0.52)),
         borderRadius: const BorderRadius.vertical(
-          bottom: Radius.circular(26),
+          bottom: Radius.circular(24),
         ),
         border: Border(
           bottom: BorderSide(
-            color: accent.withValues(
-              alpha: isDark ? 0.24 : 0.18,
-            ),
+            color: accent.withValues(alpha: isDark ? 0.28 : 0.20),
+            width: 1.1,
           ),
         ),
       ),
       child: Row(
         children: [
           if (showBackButton)
-            IconButton(
-              onPressed: () => Navigator.pop(context),
-              icon: Icon(
-                Icons.arrow_back_ios_new,
-                color: accent,
-                size: 18,
+            GestureDetector(
+              onTap: () => Navigator.pop(context),
+              child: Container(
+                width: 38,
+                height: 38,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: isDark
+                      ? Colors.white.withValues(alpha: 0.06)
+                      : Colors.white.withValues(alpha: 0.85),
+                  border: Border.all(
+                    color: accent.withValues(alpha: isDark ? 0.22 : 0.28),
+                  ),
+                ),
+                child: Icon(
+                  Icons.arrow_back_ios_new_rounded,
+                  color: accent,
+                  size: 16,
+                ),
               ),
             )
-          else
-            const SizedBox(width: 48),
+          else if (!leftAlignTitle)
+            const SizedBox(width: 40),
+          if (showBackButton) const SizedBox(width: 8),
           Expanded(
             child: Column(
               mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: leftAlignTitle
+                  ? CrossAxisAlignment.start
+                  : CrossAxisAlignment.center,
               children: [
                 Text(
                   title!.toUpperCase(),
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context).appBarTheme.titleTextStyle,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: leftAlignTitle ? TextAlign.left : TextAlign.center,
+                  style: Theme.of(context).appBarTheme.titleTextStyle?.copyWith(
+                        fontSize: 13.5 * settings.fontScale,
+                        letterSpacing: leftAlignTitle ? 1.5 : 2.0,
+                      ),
                 ),
-                Text(
-                  isDark ? 'CONNECTION_ESTABLISHED' : 'CELESTIAL_TERMINAL_V4.2',
-                  style: TextStyle(
-                    color: accent.withValues(alpha: 0.52),
-                    fontSize: 7.5 * settings.fontScale,
-                    fontWeight: FontWeight.w900,
-                    letterSpacing: 2.8,
-                  ),
+                const SizedBox(height: 3),
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(
+                      width: 5,
+                      height: 5,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: isDark ? AppTheme.hsrSuccess : accent,
+                      ),
+                    ),
+                    const SizedBox(width: 6),
+                    Flexible(
+                      child: Text(
+                        isDark
+                            ? 'CONNECTION_ESTABLISHED'
+                            : 'CELESTIAL_TERMINAL_V4.2',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: accent.withValues(alpha: 0.65),
+                          fontSize: 7.8 * settings.fontScale,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: 2.0,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),
           ),
+          const SizedBox(width: 8),
           Row(
             mainAxisSize: MainAxisSize.min,
-            children: actions ?? const [SizedBox(width: 48)],
+            children: actions ??
+                (leftAlignTitle ? const [] : const [SizedBox(width: 40)]),
           ),
         ],
       ),
@@ -332,13 +381,13 @@ class GalaxyScreenWrapper extends StatelessWidget {
 
     if (kIsWeb || settings.reduceMotion) {
       return ClipRRect(
-        borderRadius: const BorderRadius.vertical(bottom: Radius.circular(26)),
+        borderRadius: const BorderRadius.vertical(bottom: Radius.circular(24)),
         child: content,
       );
     }
 
     return ClipRRect(
-      borderRadius: const BorderRadius.vertical(bottom: Radius.circular(26)),
+      borderRadius: const BorderRadius.vertical(bottom: Radius.circular(24)),
       child: BackdropFilter(
         filter: ImageFilter.blur(
           sigmaX: settings.blurSigma + 4,

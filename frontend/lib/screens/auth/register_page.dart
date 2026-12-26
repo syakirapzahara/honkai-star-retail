@@ -330,72 +330,37 @@ class _RegisterPageState extends State<RegisterPage> {
     return Column(
       children: [
         SizedBox(
-          width: 240,
-          height: 180,
+          width: 180,
+          height: 112,
           child: Stack(
             alignment: Alignment.center,
             children: [
               IgnorePointer(
                 child: Container(
-                  width: 220,
-                  height: 220,
+                  width: 140,
+                  height: 140,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     gradient: RadialGradient(
                       colors: isDark
                           ? [
-                              accent.withOpacity(0.14),
-                              AppColors.purple.withOpacity(
-                                0.08,
-                              ),
+                              accent.withValues(alpha: 0.18),
+                              AppColors.purple.withValues(alpha: 0.10),
                               Colors.transparent,
                             ]
                           : [
-                              const Color(0xFF79C8FF).withOpacity(0.16),
-                              const Color(0xFFA58BFF).withOpacity(0.12),
+                              const Color(0xFF79C8FF).withValues(alpha: 0.22),
+                              const Color(0xFFA58BFF).withValues(alpha: 0.14),
                               Colors.transparent,
                             ],
                     ),
                   ),
                 ),
               ),
-              TweenAnimationBuilder<double>(
-                tween: Tween(
-                  begin: -5,
-                  end: 5,
-                ),
-                duration: const Duration(
-                  seconds: 4,
-                ),
-                curve: Curves.easeInOut,
-                builder: (
-                  context,
-                  value,
-                  child,
-                ) {
-                  return Transform.translate(
-                    offset: Offset(0, value),
-                    child: child,
-                  );
-                },
-                child: Container(
-                  decoration: BoxDecoration(
-                    boxShadow: [
-                      BoxShadow(
-                        color: accent.withOpacity(
-                          isDark ? 0.18 : 0.08,
-                        ),
-                        blurRadius: 40,
-                        spreadRadius: -6,
-                      ),
-                    ],
-                  ),
-                  child: Icon(
-                    LucideIcons.sparkles,
-                    color: accent,
-                    size: 72,
-                  ),
-                ),
+              Icon(
+                LucideIcons.sparkles,
+                color: accent,
+                size: 56,
               ),
             ],
           ),
@@ -486,6 +451,8 @@ class _RegisterPageState extends State<RegisterPage> {
     VoidCallback? onToggle,
   }) {
     final isDark = context.watch<SettingsProvider>().isDarkMode;
+    final accent = isDark ? AppColors.cyan : const Color(0xFF4D7BDB);
+    final borderRadius = BorderRadius.circular(16);
 
     return TextFormField(
       controller: ctrl,
@@ -493,40 +460,70 @@ class _RegisterPageState extends State<RegisterPage> {
       validator: validator,
       style: GoogleFonts.exo2(
         color: isDark ? Colors.white : const Color(0xFF1E3257),
-        fontSize: 13,
+        fontWeight: FontWeight.w600,
+        fontSize: 13.5,
       ),
       decoration: InputDecoration(
         filled: true,
-        fillColor:
-            isDark ? Colors.white.withOpacity(0.02) : const Color(0xFFF3F7FF),
-        enabledBorder: UnderlineInputBorder(
+        fillColor: isDark
+            ? const Color(0xFF0E1B3B).withValues(alpha: 0.78)
+            : const Color(0xFFF3F7FF),
+        contentPadding:
+            const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: borderRadius,
           borderSide: BorderSide(
-            color: isDark ? Colors.white24 : const Color(0xFF9CB8E8),
+            color: isDark
+                ? Colors.white.withValues(alpha: 0.14)
+                : const Color(0xFFBDD0EE),
+            width: 1.1,
+          ),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: borderRadius,
+          borderSide: BorderSide(
+            color: accent,
+            width: 1.6,
+          ),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderRadius: borderRadius,
+          borderSide: const BorderSide(
+            color: AppColors.danger,
             width: 1.2,
           ),
         ),
-        focusedBorder: UnderlineInputBorder(
-          borderSide: BorderSide(
-            color: isDark ? AppColors.cyan : const Color(0xFF4D7BDB),
-            width: 2,
+        focusedErrorBorder: OutlineInputBorder(
+          borderRadius: borderRadius,
+          borderSide: const BorderSide(
+            color: AppColors.danger,
+            width: 1.6,
           ),
         ),
         labelText: label,
         labelStyle: GoogleFonts.orbitron(
-          color: isDark ? const Color(0xFF7D96C9) : const Color(0xFF5D79AD),
-          fontSize: 10,
-          letterSpacing: 1,
+          color: isDark ? const Color(0xFF8AA8E8) : const Color(0xFF5D79AD),
+          fontSize: 9,
+          fontWeight: FontWeight.w700,
+          letterSpacing: 1.2,
+        ),
+        floatingLabelStyle: GoogleFonts.orbitron(
+          color: accent,
+          fontSize: 9,
+          fontWeight: FontWeight.w800,
+          letterSpacing: 1.3,
         ),
         prefixIcon: Icon(
           icon,
           size: 18,
-          color: isDark ? const Color(0xFF8FA8D8) : const Color(0xFF4A6BA3),
+          color: accent,
         ),
         suffixIcon: isPass
             ? IconButton(
                 icon: Icon(
                   obscure ? LucideIcons.eye : LucideIcons.eyeOff,
-                  size: 18,
+                  size: 17,
+                  color: isDark ? Colors.white60 : const Color(0xFF5D79AD),
                 ),
                 onPressed: onToggle,
               )

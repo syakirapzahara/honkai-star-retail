@@ -701,13 +701,13 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
     SettingsProvider settings,
   ) {
     return SliverPadding(
-      padding: const EdgeInsets.fromLTRB(20, 4, 20, 16),
+      padding: const EdgeInsets.fromLTRB(18, 4, 18, 16),
       sliver: SliverGrid(
         gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: 2,
-          childAspectRatio: 0.78,
-          crossAxisSpacing: 16,
-          mainAxisSpacing: 16,
+          childAspectRatio: 0.72,
+          crossAxisSpacing: 14,
+          mainAxisSpacing: 14,
         ),
         delegate: SliverChildBuilderDelegate(
           (context, index) {

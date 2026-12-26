@@ -41,17 +41,17 @@ class LowStockScreen extends StatelessWidget {
             right: -100,
             child: IgnorePointer(
               child: Container(
-                width: 320,
-                height: 320,
+                width: 360,
+                height: 360,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  boxShadow: [
-                    BoxShadow(
-                      color:
-                          AppTheme.hsrDanger.withOpacity(isDark ? 0.16 : 0.08),
-                      blurRadius: 180,
-                    ),
-                  ],
+                  gradient: RadialGradient(
+                    colors: [
+                      AppTheme.hsrDanger
+                          .withValues(alpha: isDark ? 0.20 : 0.10),
+                      AppTheme.hsrDanger.withValues(alpha: 0),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -61,17 +61,17 @@ class LowStockScreen extends StatelessWidget {
             left: -120,
             child: IgnorePointer(
               child: Container(
-                width: 340,
-                height: 340,
+                width: 380,
+                height: 380,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  boxShadow: [
-                    BoxShadow(
-                      color:
-                          AppTheme.hsrPurple.withOpacity(isDark ? 0.1 : 0.04),
-                      blurRadius: 180,
-                    ),
-                  ],
+                  gradient: RadialGradient(
+                    colors: [
+                      AppTheme.hsrPurple
+                          .withValues(alpha: isDark ? 0.14 : 0.06),
+                      AppTheme.hsrPurple.withValues(alpha: 0),
+                    ],
+                  ),
                 ),
               ),
             ),

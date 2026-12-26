@@ -114,13 +114,12 @@ class CartScreen extends StatelessWidget {
         height: size,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          boxShadow: [
-            BoxShadow(
-              color: color.withOpacity(0.14),
-              blurRadius: 140,
-              spreadRadius: 24,
-            ),
-          ],
+          gradient: RadialGradient(
+            colors: [
+              color.withValues(alpha: 0.16),
+              color.withValues(alpha: 0),
+            ],
+          ),
         ),
       ),
     );

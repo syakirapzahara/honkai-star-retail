@@ -143,31 +143,30 @@ class _UserHomeScreenState extends State<UserHomeScreen> {
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(
-        24,
+        18,
         12,
-        24,
-        4,
+        18,
+        6,
       ),
       child: Stack(
         children: [
-          // ATMOSPHERIC GLOW
+          // ATMOSPHERIC GLOW (zero-blur RadialGradient)
           if (!isDark)
             Positioned(
               top: -20,
               left: -10,
               child: IgnorePointer(
                 child: Container(
-                  width: 140,
-                  height: 140,
+                  width: 160,
+                  height: 160,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    boxShadow: [
-                      BoxShadow(
-                        color: AppColors.lBlue.withOpacity(0.16),
-                        blurRadius: 80,
-                        spreadRadius: 10,
-                      ),
-                    ],
+                    gradient: RadialGradient(
+                      colors: [
+                        AppColors.lBlue.withValues(alpha: 0.16),
+                        AppColors.lBlue.withValues(alpha: 0),
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -185,14 +184,6 @@ class _UserHomeScreenState extends State<UserHomeScreen> {
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(20),
                       color: accent,
-                      boxShadow: [
-                        BoxShadow(
-                          color: accent.withOpacity(
-                            isDark ? 0.45 : 0.28,
-                          ),
-                          blurRadius: 10,
-                        ),
-                      ],
                     ),
                   ),
                   const SizedBox(width: 10),
@@ -203,21 +194,21 @@ class _UserHomeScreenState extends State<UserHomeScreen> {
                       overflow: TextOverflow.ellipsis,
                       style: AppFonts.orbitron(
                         preset: settings.fontStyle,
-                        color: accent.withOpacity(
-                          isDark ? 0.72 : 0.82,
+                        color: accent.withValues(
+                          alpha: isDark ? 0.80 : 0.85,
                         ),
                         fontSize: 8.5,
                         fontWeight: FontWeight.w900,
-                        letterSpacing: 2.4,
+                        letterSpacing: 2.2,
                       ),
                     ),
                   ),
                 ],
               ),
 
-              const SizedBox(height: 14),
+              const SizedBox(height: 10),
 
-              // MAIN TITLE
+              // MAIN TITLE — scales gracefully so long names never clip awkwardly
               ShaderMask(
                 shaderCallback: (bounds) {
                   return LinearGradient(
@@ -232,22 +223,25 @@ class _UserHomeScreenState extends State<UserHomeScreen> {
                           ],
                   ).createShader(bounds);
                 },
-                child: Text(
-                  'WELCOME, $username',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppFonts.orbitron(
-                    preset: settings.fontStyle,
-                    color: Colors.white,
-                    fontSize: 22,
-                    fontWeight: FontWeight.w900,
-                    letterSpacing: 1.5,
-                    height: 1,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    'WELCOME, $username',
+                    maxLines: 1,
+                    style: AppFonts.orbitron(
+                      preset: settings.fontStyle,
+                      color: Colors.white,
+                      fontSize: 20,
+                      fontWeight: FontWeight.w900,
+                      letterSpacing: 1.3,
+                      height: 1.05,
+                    ),
                   ),
                 ),
               ),
 
-              const SizedBox(height: 8),
+              const SizedBox(height: 6),
 
               // SUBTITLE
               Text(
@@ -255,8 +249,8 @@ class _UserHomeScreenState extends State<UserHomeScreen> {
                 style: GoogleFonts.exo2(
                   color: isDark
                       ? const Color(0xFF9CB7EA)
-                      : AppTheme.stellarText.withOpacity(0.68),
-                  fontSize: 11.2,
+                      : AppTheme.stellarText.withValues(alpha: 0.72),
+                  fontSize: 11.5,
                   fontWeight: FontWeight.w600,
                   letterSpacing: 0.2,
                 ),
@@ -279,7 +273,7 @@ class _UserHomeScreenState extends State<UserHomeScreen> {
       {
         'image': 'assets/images/banner_firefly.jpg',
         'title': 'FIREFLY WARP EVENT',
-        'subtitle': 'Limited anti-entropy combat relics are now synchronized →',
+        'subtitle': 'Limited anti-entropy combat relics synchronized',
         'category': 'LIGHT CONE',
         'eventTag': 'firefly',
         'eventTitle': 'COMBUSTION OVERDRIVE',
@@ -289,7 +283,7 @@ class _UserHomeScreenState extends State<UserHomeScreen> {
       {
         'image': 'assets/images/banner_kafka.jpg',
         'title': 'KAFKA COLLECTION',
-        'subtitle': 'Forbidden Stellaron resonance archives unlocked →',
+        'subtitle': 'Forbidden Stellaron resonance archives unlocked',
         'category': 'LIGHT CONE',
         'eventTag': 'kafka',
         'eventTitle': 'NIHILITY SIGNAL CASCADE',
@@ -299,7 +293,7 @@ class _UserHomeScreenState extends State<UserHomeScreen> {
       {
         'image': 'assets/images/banner_jingliu.jpg',
         'title': 'JINGLIU FROSTBOUND',
-        'subtitle': 'Cryogenic sword resonance relics detected →',
+        'subtitle': 'Cryogenic sword resonance relics detected',
         'category': 'LIGHT CONE',
         'eventTag': 'jingliu',
         'eventTitle': 'FROSTMOON RESONANCE',
@@ -309,7 +303,7 @@ class _UserHomeScreenState extends State<UserHomeScreen> {
       {
         'image': 'assets/images/banner_aventurine.jpg',
         'title': 'AVENTURINE HIGH ROLLER',
-        'subtitle': 'Strategic IPC vault assets now entering circulation →',
+        'subtitle': 'Strategic IPC vault assets entering circulation',
         'category': 'RESOURCE',
         'eventTag': 'aventurine',
         'eventTitle': 'STRATEGIC FORTUNE VAULT',
@@ -477,64 +471,87 @@ class _UserHomeScreenState extends State<UserHomeScreen> {
 
                     // CONTENT
                     Padding(
-                      padding: const EdgeInsets.fromLTRB(
-                        24,
-                        22,
-                        24,
-                        22,
-                      ),
+                      padding: const EdgeInsets.fromLTRB(20, 18, 20, 16),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         mainAxisAlignment: MainAxisAlignment.end,
                         children: [
                           SizedBox(
-                            width: 225,
+                            width: 230,
                             child: Text(
                               banner['title'] as String,
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                               style: AppFonts.orbitron(
                                 preset: settings.fontStyle,
-                                color: isDark
-                                    ? Colors.white
-                                    : const Color(0xFFF6FBFF),
-                                fontSize: 18,
+                                color: Colors.white,
+                                fontSize: 16.5,
                                 fontWeight: FontWeight.w900,
-                                height: 1.05,
-                                letterSpacing: 1.2,
+                                height: 1.08,
+                                letterSpacing: 1.1,
                                 shadows: [
                                   Shadow(
-                                    color: Colors.black.withOpacity(
-                                      isDark ? 0.55 : 0.18,
-                                    ),
-                                    blurRadius: 16,
+                                    color: Colors.black.withValues(alpha: 0.65),
+                                    blurRadius: 12,
                                   ),
                                 ],
                               ),
                             ),
                           ),
-                          const SizedBox(height: 10),
+                          const SizedBox(height: 6),
                           SizedBox(
                             width: 235,
                             child: Text(
                               banner['subtitle'] as String,
-                              maxLines: 2,
+                              maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: GoogleFonts.exo2(
-                                color: isDark
-                                    ? Colors.white70
-                                    : Colors.white.withOpacity(0.94),
-                                fontSize: 11.2,
+                                color: Colors.white.withValues(alpha: 0.88),
+                                fontSize: 11,
                                 fontWeight: FontWeight.w600,
-                                height: 1.35,
-                                shadows: [
-                                  if (!isDark)
-                                    Shadow(
-                                      color: Colors.black.withOpacity(0.10),
-                                      blurRadius: 8,
-                                    ),
+                                height: 1.3,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 10),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 4,
+                            ),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(10),
+                              gradient: LinearGradient(
+                                colors: [
+                                  AppTheme.hsrCyan.withValues(alpha: 0.28),
+                                  AppTheme.hsrPurple.withValues(alpha: 0.24),
                                 ],
                               ),
+                              border: Border.all(
+                                color: AppTheme.hsrCyan.withValues(alpha: 0.55),
+                                width: 0.9,
+                              ),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(
+                                  'EXPLORE ARCHIVE',
+                                  style: AppFonts.orbitron(
+                                    preset: settings.fontStyle,
+                                    color: Colors.white,
+                                    fontSize: 8,
+                                    fontWeight: FontWeight.w800,
+                                    letterSpacing: 1.2,
+                                  ),
+                                ),
+                                const SizedBox(width: 5),
+                                const Icon(
+                                  LucideIcons.arrowRight,
+                                  size: 11,
+                                  color: AppTheme.hsrCyan,
+                                ),
+                              ],
                             ),
                           ),
                         ],
@@ -864,13 +881,13 @@ class _UserHomeScreenState extends State<UserHomeScreen> {
 
     // True lazy virtualization: only visible cards are built & painted.
     return SliverPadding(
-      padding: const EdgeInsets.symmetric(horizontal: 24),
+      padding: const EdgeInsets.symmetric(horizontal: 18),
       sliver: SliverGrid(
         gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: 2,
-          childAspectRatio: 0.78,
-          crossAxisSpacing: 16,
-          mainAxisSpacing: 16,
+          childAspectRatio: 0.72,
+          crossAxisSpacing: 14,
+          mainAxisSpacing: 14,
         ),
         delegate: SliverChildBuilderDelegate(
           (context, index) => ProductCard(
@@ -894,46 +911,34 @@ class _UserHomeScreenState extends State<UserHomeScreen> {
         duration: const Duration(
           milliseconds: 280,
         ),
-        padding: const EdgeInsets.all(11),
+        padding: const EdgeInsets.all(9),
         decoration: BoxDecoration(
           gradient: isDark
               ? LinearGradient(
                   colors: [
-                    Colors.white.withOpacity(
-                      0.06,
-                    ),
-                    Colors.white.withOpacity(
-                      0.03,
-                    ),
+                    Colors.white.withValues(alpha: 0.08),
+                    Colors.white.withValues(alpha: 0.03),
                   ],
                 )
               : LinearGradient(
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                   colors: [
-                    Colors.white.withOpacity(
-                      0.90,
-                    ),
-                    const Color(
-                      0xFFEAF2FF,
-                    ).withOpacity(
-                      0.75,
-                    ),
+                    Colors.white.withValues(alpha: 0.92),
+                    const Color(0xFFEAF2FF).withValues(alpha: 0.78),
                   ],
                 ),
           shape: BoxShape.circle,
           border: Border.all(
             color: isDark
-                ? Colors.white10
-                : AppColors.lBorderGlow.withOpacity(
-                    0.25,
-                  ),
+                ? AppTheme.hsrCyan.withValues(alpha: 0.24)
+                : AppColors.lBorderGlow.withValues(alpha: 0.30),
           ),
         ),
         child: Icon(
           icon,
           color: isDark ? AppTheme.hsrCyan : AppColors.lBlue,
-          size: 18,
+          size: 17,
         ),
       ),
     );

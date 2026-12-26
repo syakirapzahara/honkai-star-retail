@@ -80,6 +80,7 @@ class HSRApp extends StatelessWidget {
       // GLOBAL SETTINGS
       // ─────────────────────────────────────
       scrollBehavior: const MaterialScrollBehavior().copyWith(
+        scrollbars: false,
         dragDevices: const {
           PointerDeviceKind.touch,
           PointerDeviceKind.mouse,

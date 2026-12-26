@@ -150,29 +150,29 @@ class _LoginPageState extends State<LoginPage>
             settings.toggleTheme();
           },
           child: Container(
-            width: 48,
-            height: 48,
+            width: 38,
+            height: 38,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               border: Border.all(
-                color: accent.withOpacity(0.15),
+                color: accent.withValues(alpha: 0.24),
               ),
               gradient: LinearGradient(
                 colors: isDark
                     ? [
-                        Colors.white.withOpacity(0.06),
-                        Colors.white.withOpacity(0.02),
+                        Colors.white.withValues(alpha: 0.08),
+                        Colors.white.withValues(alpha: 0.03),
                       ]
                     : [
-                        Colors.white.withOpacity(0.92),
-                        Colors.white.withOpacity(0.72),
+                        Colors.white.withValues(alpha: 0.94),
+                        Colors.white.withValues(alpha: 0.76),
                       ],
               ),
             ),
             child: Icon(
               isDark ? LucideIcons.sun : LucideIcons.moon,
               color: accent,
-              size: 20,
+              size: 18,
             ),
           ),
         ),
@@ -610,27 +610,27 @@ class _LoginPageState extends State<LoginPage>
         }
       },
       child: SizedBox(
-        width: MediaQuery.of(context).size.width > 900 ? 240 : 290 * r,
-        height: MediaQuery.of(context).size.width > 900 ? 220 : 250 * r,
+        width: MediaQuery.of(context).size.width > 900 ? 220 : 220 * r,
+        height: MediaQuery.of(context).size.width > 900 ? 180 : 148 * r,
         child: Stack(
           alignment: Alignment.center,
           children: [
             IgnorePointer(
               child: Container(
-                width: 280 * r,
-                height: 280 * r,
+                width: 210 * r,
+                height: 210 * r,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   gradient: RadialGradient(
                     colors: isDark
                         ? [
-                            AppTheme.hsrCyan.withOpacity(0.10),
-                            AppTheme.hsrPurple.withOpacity(0.08),
+                            AppTheme.hsrCyan.withValues(alpha: 0.16),
+                            AppTheme.hsrPurple.withValues(alpha: 0.10),
                             Colors.transparent,
                           ]
                         : [
-                            const Color(0xFF77C8FF).withOpacity(0.18),
-                            const Color(0xFFA58BFF).withOpacity(0.14),
+                            const Color(0xFF77C8FF).withValues(alpha: 0.22),
+                            const Color(0xFFA58BFF).withValues(alpha: 0.14),
                             Colors.transparent,
                           ],
                   ),
@@ -639,24 +639,11 @@ class _LoginPageState extends State<LoginPage>
             ),
             Hero(
               tag: 'hsr-logo',
-              child: Container(
-                decoration: BoxDecoration(
-                  boxShadow: [
-                    BoxShadow(
-                      color: accent.withOpacity(
-                        isDark ? 0.12 : 0.08,
-                      ),
-                      blurRadius: 40,
-                      spreadRadius: -10,
-                    ),
-                  ],
-                ),
-                child: Image.asset(
-                  'assets/images/logo.png',
-                  width: isDesktop(context) ? 200 : 240 * r,
-                  height: isDesktop(context) ? 200 : 240 * r,
-                  fit: BoxFit.contain,
-                ),
+              child: Image.asset(
+                'assets/images/logo.png',
+                width: isDesktop(context) ? 180 : 185 * r,
+                height: isDesktop(context) ? 150 : 136 * r,
+                fit: BoxFit.contain,
               ),
             ),
           ],
@@ -919,59 +906,26 @@ class _LoginPageState extends State<LoginPage>
     );
   }
 
+  // Fluid, single-surface futuristic glass input wrapper (no nested boxy field)
   Widget _buildFloatingField({
     required Widget child,
     required bool isDark,
   }) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(20),
-      child: BackdropFilter(
-        filter: ImageFilter.blur(
-          sigmaX: 18,
-          sigmaY: 18,
-        ),
-        child: Container(
-          padding: const EdgeInsets.symmetric(
-            horizontal: 16,
-            vertical: 4, // Reduced from 8 to 4
+    return Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(18),
+        boxShadow: [
+          BoxShadow(
+            color: isDark
+                ? AppTheme.hsrCyan.withValues(alpha: 0.06)
+                : const Color(0xFF5E8FFF).withValues(alpha: 0.08),
+            blurRadius: 20,
+            spreadRadius: -8,
+            offset: const Offset(0, 8),
           ),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(20),
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: isDark
-                  ? [
-                      Colors.white.withOpacity(0.05),
-                      Colors.white.withOpacity(0.02),
-                      const Color(0xFF0A1230).withOpacity(0.3),
-                    ]
-                  : [
-                      Colors.white.withOpacity(0.92),
-                      const Color(0xFFF1F5FF).withOpacity(0.88),
-                      const Color(0xFFE8F0FF).withOpacity(0.8),
-                    ],
-            ),
-            border: Border.all(
-              color: isDark
-                  ? Colors.white12
-                  : const Color(0xFFC8D8FF).withOpacity(0.5),
-              width: 0.8,
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: isDark
-                    ? Colors.black.withOpacity(0.2)
-                    : const Color(0xFF9FB6E8).withOpacity(0.06),
-                blurRadius: 20,
-                spreadRadius: -8,
-                offset: const Offset(0, 8),
-              ),
-            ],
-          ),
-          child: child,
-        ),
+        ],
       ),
+      child: child,
     );
   }
 
@@ -985,69 +939,87 @@ class _LoginPageState extends State<LoginPage>
     VoidCallback? onToggleVisibility,
     String? Function(String?)? validator,
   }) {
+    final borderRadius = BorderRadius.circular(18);
+    final accent = accentColor(isDark);
+
     return TextFormField(
       controller: controller,
       obscureText: obscureText,
       validator: validator,
       style: GoogleFonts.exo2(
-        color: isDark ? Colors.white : const Color(0xFF1E3257),
+        color: isDark ? Colors.white : const Color(0xFF1A2747),
         fontWeight: FontWeight.w600,
-        fontSize: 13,
+        fontSize: 13.5,
       ),
       decoration: InputDecoration(
         labelText: label,
         labelStyle: GoogleFonts.orbitron(
-          color: isDark ? const Color(0xFF8AA8E8) : const Color(0xFF6784B8),
-          fontSize: 8.5,
-          letterSpacing: 1.2,
+          color: isDark ? const Color(0xFF8AA8E8) : const Color(0xFF5D79AD),
+          fontSize: 9,
+          fontWeight: FontWeight.w700,
+          letterSpacing: 1.3,
         ),
-        prefixIcon: Icon(
-          icon,
-          size: 18,
-          color: isDark ? AppTheme.hsrCyan : const Color(0xFF5E8FFF),
+        floatingLabelStyle: GoogleFonts.orbitron(
+          color: accent,
+          fontSize: 9,
+          fontWeight: FontWeight.w800,
+          letterSpacing: 1.4,
         ),
+        prefixIcon: Padding(
+          padding: const EdgeInsets.only(left: 14, right: 10),
+          child: Icon(
+            icon,
+            size: 18,
+            color: accent,
+          ),
+        ),
+        prefixIconConstraints: const BoxConstraints(minWidth: 42, minHeight: 42),
         suffixIcon: isPassword
             ? IconButton(
                 icon: Icon(
                   obscureText ? LucideIcons.eye : LucideIcons.eyeOff,
-                  color: isDark ? Colors.white70 : const Color(0xFF6078A8),
-                  size: 16,
+                  color: isDark ? Colors.white60 : const Color(0xFF5D79AD),
+                  size: 17,
                 ),
                 onPressed: onToggleVisibility,
-                padding: EdgeInsets.zero,
-                constraints: const BoxConstraints(),
               )
             : null,
         filled: true,
         fillColor: isDark
-            ? Colors.white.withOpacity(0.04)
-            : const Color(0xFFF8FBFF).withOpacity(0.9),
+            ? const Color(0xFF0E1B3B).withValues(alpha: 0.82)
+            : Colors.white.withValues(alpha: 0.90),
         contentPadding: const EdgeInsets.symmetric(
-          vertical: 12, // Reduced from default
-          horizontal: 12,
+          vertical: 16,
+          horizontal: 16,
         ),
-        enabledBorder: UnderlineInputBorder(
+        enabledBorder: OutlineInputBorder(
+          borderRadius: borderRadius,
           borderSide: BorderSide(
-            color: isDark ? Colors.white24 : const Color(0xFFB8C8F0),
-            width: 1,
+            color: isDark
+                ? Colors.white.withValues(alpha: 0.14)
+                : const Color(0xFFBDD0EE),
+            width: 1.1,
           ),
         ),
-        focusedBorder: UnderlineInputBorder(
+        focusedBorder: OutlineInputBorder(
+          borderRadius: borderRadius,
           borderSide: BorderSide(
-            color: accentColor(isDark),
-            width: 1.5,
+            color: accent,
+            width: 1.6,
           ),
         ),
-        errorBorder: const UnderlineInputBorder(
-          borderSide: BorderSide(
+        errorBorder: OutlineInputBorder(
+          borderRadius: borderRadius,
+          borderSide: const BorderSide(
             color: AppTheme.hsrDanger,
-            width: 1,
+            width: 1.2,
           ),
         ),
-        focusedErrorBorder: const UnderlineInputBorder(
-          borderSide: BorderSide(
+        focusedErrorBorder: OutlineInputBorder(
+          borderRadius: borderRadius,
+          borderSide: const BorderSide(
             color: AppTheme.hsrDanger,
-            width: 1.5,
+            width: 1.6,
           ),
         ),
       ),
@@ -1224,6 +1196,7 @@ class _LoginPageState extends State<LoginPage>
       onTap: () {
         _emailController.text = email;
         _passController.text = password;
+        GalaxyToast.info(context, '$role demo credentials filled');
       },
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),

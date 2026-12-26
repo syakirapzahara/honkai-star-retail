@@ -53,22 +53,22 @@ class _AddResourceScreenState extends State<AddResourceScreen> {
       title: "ARCHIVE CREATION",
       child: Stack(
         children: [
-          // Atmosphere orbs
+          // Static RadialGradient atmospheric orbs (zero GPU blur cost)
           Positioned(
             top: -180,
             right: -120,
             child: IgnorePointer(
               child: Container(
-                width: 320,
-                height: 320,
+                width: 360,
+                height: 360,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  boxShadow: [
-                    BoxShadow(
-                      color: accent.withOpacity(isDark ? 0.12 : 0.06),
-                      blurRadius: 180,
-                    ),
-                  ],
+                  gradient: RadialGradient(
+                    colors: [
+                      accent.withValues(alpha: isDark ? 0.16 : 0.08),
+                      accent.withValues(alpha: 0),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -78,17 +78,17 @@ class _AddResourceScreenState extends State<AddResourceScreen> {
             left: -140,
             child: IgnorePointer(
               child: Container(
-                width: 360,
-                height: 360,
+                width: 400,
+                height: 400,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  boxShadow: [
-                    BoxShadow(
-                      color:
-                          AppTheme.hsrPurple.withOpacity(isDark ? 0.08 : 0.04),
-                      blurRadius: 180,
-                    ),
-                  ],
+                  gradient: RadialGradient(
+                    colors: [
+                      AppTheme.hsrPurple
+                          .withValues(alpha: isDark ? 0.12 : 0.06),
+                      AppTheme.hsrPurple.withValues(alpha: 0),
+                    ],
+                  ),
                 ),
               ),
             ),

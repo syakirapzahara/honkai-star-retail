@@ -339,94 +339,80 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
             : const Color(0xFF6EC8FF);
 
     return Container(
-      height: isPhone ? 220 : (isCompact ? 250 : 290),
+      height: isPhone ? 236 : (isCompact ? 256 : 290),
       width: double.infinity,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(36),
+        borderRadius: BorderRadius.circular(24),
         border: Border.all(
-            color: isDark
-                ? Colors.white.withOpacity(0.08)
-                : adaptiveColor.withOpacity(0.14)),
+          color: rarityColorForStars.withValues(alpha: isDark ? 0.35 : 0.30),
+          width: 1.2,
+        ),
         gradient: isDark
-            ? const LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
+            ? RadialGradient(
+                center: const Alignment(0, -0.05),
+                radius: 0.95,
                 colors: [
-                  Color(0xFF101A38),
-                  Color(0xFF16244D),
-                  Color(0xFF0C132B)
+                  rarityColorForStars.withValues(alpha: 0.26),
+                  const Color(0xFF13224A),
+                  const Color(0xFF080F24),
                 ],
+                stops: const [0.0, 0.55, 1.0],
               )
-            : LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
+            : RadialGradient(
+                center: const Alignment(0, -0.05),
+                radius: 0.95,
                 colors: [
-                  const Color(0xFFF8FBFF).withOpacity(0.94),
-                  const Color(0xFFEAF2FF).withOpacity(0.78),
-                  adaptiveColor.withOpacity(0.08),
+                  rarityColorForStars.withValues(alpha: 0.22),
+                  const Color(0xFFF3F8FF),
+                  const Color(0xFFE1ECFC),
                 ],
+                stops: const [0.0, 0.55, 1.0],
               ),
         boxShadow: [
           BoxShadow(
-            color: adaptiveColor
-                .withOpacity(isDark ? (ultra ? 0.18 : 0.12) : 0.10),
-            blurRadius: ultra ? 60 : 38,
-            spreadRadius: -12,
-            offset: const Offset(0, 22),
+            color: rarityColorForStars
+                .withValues(alpha: isDark ? (ultra ? 0.26 : 0.18) : 0.14),
+            blurRadius: 28,
+            spreadRadius: -8,
+            offset: const Offset(0, 14),
           ),
         ],
       ),
-      child: Stack(
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(23),
+        child: Stack(
         children: [
-          if (isDark)
-            Positioned.fill(
-              child: Container(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(36),
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [
-                      Colors.white.withOpacity(0.03),
-                      Colors.transparent,
-                      Colors.black.withOpacity(0.18)
-                    ],
-                  ),
+          // Luminous rarity accent bar at top of showcase
+          Positioned(
+            top: 0,
+            left: 0,
+            right: 0,
+            child: Container(
+              height: 3.5,
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    rarityColorForStars.withValues(alpha: 0.20),
+                    rarityColorForStars,
+                    rarityColorForStars.withValues(alpha: 0.20),
+                  ],
                 ),
               ),
             ),
-          if (!isDark)
-            Positioned.fill(
-              child: Container(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(36),
-                  gradient: LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                    colors: [
-                      Colors.white.withOpacity(0.18),
-                      Colors.transparent,
-                      adaptiveColor.withOpacity(0.03)
-                    ],
-                  ),
-                ),
-              ),
-            ),
+          ),
           Positioned.fill(
             child: Center(
               child: Container(
-                width: isCompact ? 160 : 190,
-                height: isCompact ? 160 : 190,
+                width: isCompact ? 168 : 194,
+                height: isCompact ? 168 : 194,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   border: Border.all(
-                      color: adaptiveColor.withOpacity(isDark ? 0.14 : 0.10),
-                      width: 1.4),
-                  boxShadow: [
-                    BoxShadow(
-                        color: adaptiveColor.withOpacity(isDark ? 0.10 : 0.04),
-                        blurRadius: 40)
-                  ],
+                    color: rarityColorForStars.withValues(
+                      alpha: isDark ? 0.26 : 0.22,
+                    ),
+                    width: 1.3,
+                  ),
                 ),
               ),
             ),
@@ -607,6 +593,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
           ),
         ],
       ),
+      ),
     );
   }
 
@@ -712,20 +699,18 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                   CurrencyFormatter.format(widget.item.price),
                   style: AppFonts.orbitron(
                     preset: settings.fontStyle,
-                    color: isDark ? AppTheme.hsrGold : const Color(0xFFE0B100),
-                    fontSize: isCompact ? 34 : 42,
+                    color: isDark ? const Color(0xFFFFDF73) : const Color(0xFFD49200),
+                    fontSize: isCompact ? 32 : 38,
                     fontWeight: FontWeight.w900,
-                    letterSpacing: -1.2,
+                    letterSpacing: -0.8,
                     height: 1,
                     shadows: [
                       Shadow(
-                          color: isDark
-                              ? AppTheme.hsrGold.withOpacity(0.55)
-                              : const Color(0xFFFFD84D).withOpacity(0.35),
-                          blurRadius: 24),
-                      const Shadow(
-                        color: Color(0xFFFFC933),
-                        blurRadius: 52,
+                        color: (isDark
+                                ? const Color(0xFFFFD84D)
+                                : const Color(0xFFE0A92B))
+                            .withValues(alpha: 0.35),
+                        blurRadius: 12,
                       ),
                     ],
                   ),

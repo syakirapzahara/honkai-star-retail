@@ -304,7 +304,7 @@ class CheckoutScreen extends StatelessWidget {
                                 style: AppFonts.orbitron(
                                   preset: settings.fontStyle,
                                   color: accent,
-                                  fontSize: 6.8,
+                                  fontSize: 8.5,
                                   fontWeight: FontWeight.w900,
                                   letterSpacing: 1.4,
                                 ),
@@ -566,8 +566,8 @@ class CheckoutScreen extends StatelessWidget {
                               'ITEMS',
                               style: AppFonts.orbitron(
                                 preset: settings.fontStyle,
-                                color: accent.withOpacity(0.7),
-                                fontSize: 7,
+                                color: accent.withOpacity(0.75),
+                                fontSize: 8.5,
                                 letterSpacing: 1.4,
                               ),
                             ),

@@ -77,15 +77,16 @@ class _UpdateResourceScreenState extends State<UpdateResourceScreen> {
             right: -120,
             child: IgnorePointer(
               child: Container(
-                width: 320,
-                height: 320,
+                width: 360,
+                height: 360,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  boxShadow: [
-                    BoxShadow(
-                        color: accent.withOpacity(isDark ? 0.1 : 0.05),
-                        blurRadius: 180)
-                  ],
+                  gradient: RadialGradient(
+                    colors: [
+                      accent.withValues(alpha: isDark ? 0.14 : 0.08),
+                      accent.withValues(alpha: 0),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -95,16 +96,16 @@ class _UpdateResourceScreenState extends State<UpdateResourceScreen> {
             left: -120,
             child: IgnorePointer(
               child: Container(
-                width: 340,
-                height: 340,
+                width: 380,
+                height: 380,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  boxShadow: [
-                    BoxShadow(
-                        color:
-                            AppTheme.hsrCyan.withOpacity(isDark ? 0.08 : 0.04),
-                        blurRadius: 180)
-                  ],
+                  gradient: RadialGradient(
+                    colors: [
+                      AppTheme.hsrCyan.withValues(alpha: isDark ? 0.12 : 0.06),
+                      AppTheme.hsrCyan.withValues(alpha: 0),
+                    ],
+                  ),
                 ),
               ),
             ),
